@@ -2,7 +2,7 @@ Break enemies. Salvage parts. Build and pilot your own robot.
 I'm the developer of Scrap Guard, an indie Android action game.
 Get it on Google Play using the Scrap Guard link in my channel profile.
 
-English support is available in the current release (Settings > Language). This Short uses real Android emulator gameplay from version 0.41 with Korean UI and new English captions. The footage is edited with cuts; it is not a victory or device-performance demonstration.
+English support is available in the current release (Settings, then Language). This Short uses real Android emulator gameplay from version 0.41 with Korean UI and new English captions. The footage is edited with cuts; it is not a victory or device-performance demonstration.
 
 Copy/open the direct Play link:
 https://play.google.com/store/apps/details?id=io.github.hwangyeonjoon.scrapguard&hl=en_US&utm_source=youtube&utm_medium=organic_video&utm_campaign=yt_short_en_robot_20261130&referrer=utm_source%3Dyoutube%26utm_medium%3Dorganic_video%26utm_campaign%3Dyt_short_en_robot_20261130

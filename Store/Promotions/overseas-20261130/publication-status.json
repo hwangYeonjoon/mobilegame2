@@ -8,21 +8,42 @@
     "url_changed": false
   },
   "english_short": {
-    "status": "prepared, not uploaded",
+    "status": "published, verified in YouTube publication confirmation",
     "file": "short-transform-en.mp4",
-    "blocker": "User action-time agreement pending: upload UI states submission accepts YouTube Terms and Community Guidelines.",
-    "public_url": null
+    "blocker": null,
+    "public_url": "https://youtube.com/shorts/0ZwOtQrgPQ0",
+    "video_id": "0ZwOtQrgPQ0",
+    "language": "en",
+    "related_video_id": "5yfN0J4dO9Q",
+    "copyright_check": "complete; no issues found",
+    "upload_confirmation": "User instructed to move the missing file and proceed after action-time upload agreement request."
   },
   "english_store_screenshots": {
     "status": "not captured, not changed, not submitted",
     "production_apk_installed": true,
     "version": "0.42.0",
     "version_code": 46,
-    "blocker": "Embedded emulator launcher drag input did not open app drawer. Need to open Scrap Guard to continue release capture.",
-    "play_login_required_for_installed_apk": false
+    "blocker": "Production APK launches, then com.pairip.licensecheck.LicenseActivity redirects to the unauthenticated Google Play screen. Waiting for the user to sign in to Google Play on the emulator before release capture.",
+    "play_login_required_for_installed_apk": true,
+    "launch_verified": "Android Studio Run and Unity log confirm version 0.42.0, Release build; gameplay capture is still blocked by Play license verification.",
+    "local_apk_project": "/Users/user/ApkProjects/ScrapGuard-0.42.0-46",
+    "local_sdk_setup": "Assigned existing Android API 33 SDK to the isolated APK inspection module. Production APK was not rebuilt or modified.",
+    "next_step": "Sign in to Play on the emulator, obtain/open the existing public app normally, select English and capture the release gameplay."
   },
   "analytics": {
     "status": "baseline and campaign metadata recorded; no automatic collector or new SDK",
     "baseline": "baseline-20261130.json"
+  },
+  "local_delivery": {
+    "directory": "/Users/user/Downloads/ScrapGuard-overseas-20261130",
+    "files": [
+      "short-transform-en.mp4",
+      "description-en.txt",
+      "short-en.json",
+      "ScrapGuard-0.42.0-46.apk",
+      "publication-status.json",
+      "README.md"
+    ],
+    "copy_verified": true
   }
 }

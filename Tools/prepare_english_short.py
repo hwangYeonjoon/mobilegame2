@@ -47,7 +47,7 @@ def main():
         "Break enemies. Salvage parts. Build and pilot your own robot.\n"
         "I'm the developer of Scrap Guard, an indie Android action game.\n"
         "Get it on Google Play using the Scrap Guard link in my channel profile.\n\n"
-        "English support is available in the current release (Settings > Language). "
+        "English support is available in the current release (Settings, then Language). "
         "This Short uses real Android emulator gameplay from version 0.41 with Korean UI and new English captions. "
         "The footage is edited with cuts; it is not a victory or device-performance demonstration.\n\n"
         f"Copy/open the direct Play link:\n{link}\n\n"
@@ -55,7 +55,7 @@ def main():
         "Edited background music, not recorded device audio.\n"
         "#ScrapGuard #RobotGame #IndieGame #AndroidGaming #Shorts"
     )
-    metadata = dict(title="From scrap to a robot you can pilot 🤖 | Scrap Guard #Shorts",
+    metadata = dict(title="From scrap to a robot you can pilot | Scrap Guard #Shorts",
                     description=description, language="en", file=video.name, duration_seconds=14,
                     campaign=tags["utm_campaign"], direct_play_url=link,
                     channel_id="UCNFKX_NnUQPGwRyEz0ADE9g", channel_handle="@mrGrooveSpher",

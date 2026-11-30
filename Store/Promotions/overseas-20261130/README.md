@@ -6,7 +6,7 @@
 
 `python3 Tools/prepare_english_short.py`로 저장소에 있는 소스만 사용해 재생성한다. macOS Swift/AppKit과 FFmpeg가 필요하다. 생성된 PNG 자막은 코드로 그린 타이포그래피이며 게임 화면을 생성하거나 수정하지 않는다. 원본·결과 해시는 `short-en.json`에 있다. 모든 장면의 자막 잘림·게임 영역 침범을 확인했고 전체 디코딩 검사에서 오류가 없었다. 음악 출처는 [기존 CC0 라이선스](../../../ArtSource/Audio/LICENSES.md)를 따른다.
 
-제목·설명·직접 Play 링크는 `short-en.json`, 복사용 설명은 `description-en.txt`에 있다. YouTube 제출 화면이 서비스 약관 동의를 요구하므로 사용자에게 이번 업로드 동의를 요청했다. 아직 업로드·공개하지 않았다. 유료 광고는 시작하지 않는다. 공개 여부와 최종 URL은 게시 확인 후 별도로 기록한다.
+제목·설명·직접 Play 링크는 `short-en.json`, 복사용 설명은 `description-en.txt`에 있다. 업로드 동의 요청 뒤 사용자가 파일을 옮겨 진행하도록 지시하여 **YouTube 공개 완료**했다. [영어 Shorts](https://youtube.com/shorts/0ZwOtQrgPQ0)의 게시 완료 확인 창·게시 날짜(2026-11-30)·URL을 확인했다. 영어, 게임, 아동용 아님으로 등록하고 기존 소개 영상 `5yfN0J4dO9Q`를 관련 동영상으로 연결했다. 저작권 검사에서 발견된 문제는 없었다. 유료 광고는 시작하지 않는다. 최종 상태는 `publication-status.json`에 기록한다.
 
 ## 유입 측정
 
@@ -32,9 +32,15 @@
 
 Play Console → App Bundle 탐색기 → 46.aab(0.42.0) → 다운로드 → **서명됨, 범용 APK**에서 `46.apk`를 내려받았다. 패키지·버전을 확인하고 Pixel 3a API 33 arm64-v8a 이름의 기존 에뮬레이터에 설치했으며 `Success`를 확인했다. 실제 시스템 이미지는 Android 11/API 30이다. APK SHA-256은 `3068b523353cc5273386c82722fc8a102f2f4536392ad13de931132114c2b16c`다. APK나 사용자 데이터는 저장소에 넣지 않는다.
 
-에뮬레이터의 Play 스토어는 로그아웃 상태여서 처음에는 로그인을 요청했으나, 공식 출시 APK 설치로 그 의존성을 해소했다. 이후 화면 제어 도구의 클릭·홈 버튼은 동작하지만 런처 드래그가 전달되지 않아 앱 서랍을 열지 못했다. 앱 실행/촬영은 아직 수행하지 않았다. 다음 작업은 에뮬레이터에서 **Scrap Guard 실행**부터 이어간다. 이 설치를 신규 해외 유입 성과로 기록하지 않는다.
+런처 드래그가 전달되지 않는 문제는 Android Studio의 **Profile or Debug APK → Run** 경로로 해결했다. `/Users/user/ApkProjects/ScrapGuard-0.42.0-46`에 별도 APK 검사 프로젝트를 열고, 모듈에 기존 Android API 33 SDK를 연결했다. 이는 검사 프로젝트 설정이며 APK를 수정하거나 다시 빌드하지 않았다. Studio에서 설치 성공과 실행 성공을 확인했고 Unity 로그에서도 `0.42.0`, `Build type 'Release'`를 확인했다.
+
+그러나 출시 APK의 `com.pairip.licensecheck.LicenseActivity`가 실행된 뒤 로그아웃 상태인 Google Play 화면으로 이동했다. 따라서 **서명된 APK 설치만으로 Play 로그인 의존성이 해소되지는 않았다.** 사용자에게 에뮬레이터의 Google Play 로그인을 요청했고 현재 그 단계에서 대기한다. 로그인 후 공개 Play 앱을 정상적으로 설치/열어 라이선스를 확인하고 영어 화면 촬영을 이어간다. 아직 게임 화면 촬영·스토어 이미지 교체·검토 제출은 수행하지 않았다. 이 설치를 신규 해외 유입 성과로 기록하지 않는다.
 
 ## 공식 참고
 
 - [YouTube 링크의 클릭 가능 위치](https://support.google.com/youtube/answer/13748639)
 - [Play UTM 및 클릭/획득 보고서](https://support.google.com/googleplay/android-developer/answer/9859173?hl=ko)
+
+## 사용자가 찾기 쉬운 파일 위치
+
+영상·설명·메타데이터와 서명된 출시 APK를 `/Users/user/Downloads/ScrapGuard-overseas-20261130/`에 복사하고 원본과 SHA-256 일치를 확인했다. 설치 파일 이름은 `ScrapGuard-0.42.0-46.apk`다. 원본은 유지했다.
