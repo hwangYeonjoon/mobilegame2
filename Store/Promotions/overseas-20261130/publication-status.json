@@ -1,0 +1,28 @@
+{
+  "updated_on": "2026-11-30",
+  "channel_id": "UCNFKX_NnUQPGwRyEz0ADE9g",
+  "profile_link": {
+    "status": "published and verified after reload",
+    "title": "Scrap Guard / 고철 수호대",
+    "campaign": "yt_channel_20261126",
+    "url_changed": false
+  },
+  "english_short": {
+    "status": "prepared, not uploaded",
+    "file": "short-transform-en.mp4",
+    "blocker": "User action-time agreement pending: upload UI states submission accepts YouTube Terms and Community Guidelines.",
+    "public_url": null
+  },
+  "english_store_screenshots": {
+    "status": "not captured, not changed, not submitted",
+    "production_apk_installed": true,
+    "version": "0.42.0",
+    "version_code": 46,
+    "blocker": "Embedded emulator launcher drag input did not open app drawer. Need to open Scrap Guard to continue release capture.",
+    "play_login_required_for_installed_apk": false
+  },
+  "analytics": {
+    "status": "baseline and campaign metadata recorded; no automatic collector or new SDK",
+    "baseline": "baseline-20261130.json"
+  }
+}

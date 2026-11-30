@@ -1,0 +1,53 @@
+{
+  "observed_on": "2026-11-30",
+  "observation_timezone": "Asia/Seoul",
+  "package": "io.github.hwangyeonjoon.scrapguard",
+  "production": {
+    "version": "0.42.0",
+    "build": 46,
+    "rollout_percent": 100,
+    "countries": ["KR", "US", "CA", "AU", "NZ", "SG", "PH"]
+  },
+  "play_growth": {
+    "period_start": "2026-11-01",
+    "period_end": "2026-11-28",
+    "device_impressions": 89,
+    "device_acquisitions": 4,
+    "acquisitions_by_country": {"KR": 4},
+    "first_opens": 15,
+    "monthly_active_devices": 15,
+    "seven_day_retention": null,
+    "seven_day_retention_status": "not reported",
+    "note": "Period includes pre-overseas rollout activity/test usage. First opens are not interchangeable with acquisitions. No causal attribution to promotion."
+  },
+  "us_country_detail": {
+    "period_start": "2026-11-25",
+    "period_end": "2026-11-27",
+    "device_impressions": 9,
+    "daily_impressions": {"2026-11-25": 3, "2026-11-26": 4, "2026-11-27": 2},
+    "note": "Country detail shows impressions, not nine new users. No overseas acquisition confirmed in the growth period."
+  },
+  "youtube_dashboard": {
+    "channel_id": "UCNFKX_NnUQPGwRyEz0ADE9g",
+    "measurement": "dashboard displayed views; not engaged views",
+    "videos": [
+      {"id": "CZiDtMQzALM", "slug": "transform", "views": 44, "comments": 0, "likes": 0},
+      {"id": "yggcxg6KFto", "slug": "design", "views": 136, "comments": 0, "likes": 1},
+      {"id": "E2gHuO5DZCg", "slug": "assemble", "views": 73, "comments": 0, "likes": 1, "average_percentage_viewed": 48.8},
+      {"id": "5yfN0J4dO9Q", "slug": "gameplay", "views": 9, "comments": 0, "likes": 0}
+    ]
+  },
+  "admob": {
+    "period": "UI selected last 7 days at observation",
+    "requests": 1,
+    "impressions": 1,
+    "estimated_revenue": 0.01,
+    "currency": "USD",
+    "serving_status": "ready"
+  },
+  "play_revenue": {"value": null, "status": "UI says no revenue data for this app"},
+  "campaign_acquisition_and_retention": {
+    "value": null,
+    "status": "No joined campaign acquisition/retention evidence; do not infer from YouTube views or empty reports."
+  }
+}
