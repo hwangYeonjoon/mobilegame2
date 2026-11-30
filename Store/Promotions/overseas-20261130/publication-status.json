@@ -19,16 +19,28 @@
     "upload_confirmation": "User instructed to move the missing file and proceed after action-time upload agreement request."
   },
   "english_store_screenshots": {
-    "status": "not captured, not changed, not submitted",
+    "status": "saved and review requested; Play Console shows Changes in review, automated pre-review checks running",
     "production_apk_installed": true,
     "version": "0.42.0",
     "version_code": 46,
-    "blocker": "Production APK launches, then com.pairip.licensecheck.LicenseActivity redirects to the unauthenticated Google Play screen. Waiting for the user to sign in to Google Play on the emulator before release capture.",
-    "play_login_required_for_installed_apk": true,
-    "launch_verified": "Android Studio Run and Unity log confirm version 0.42.0, Release build; gameplay capture is still blocked by Play license verification.",
+    "blocker": null,
+    "launch_verified": "ADB package inspection verified versionName 0.42.0, versionCode 46 and Play installer; English title, normal local-demo battle, assembly, skills, workshop and codex visually verified.",
     "local_apk_project": "/Users/user/ApkProjects/ScrapGuard-0.42.0-46",
     "local_sdk_setup": "Assigned existing Android API 33 SDK to the isolated APK inspection module. Production APK was not rebuilt or modified.",
-    "next_step": "Sign in to Play on the emulator, obtain/open the existing public app normally, select English and capture the release gameplay."
+    "next_step": "Google automated checks and review; no further submission action pending at observation.",
+    "locale": "en-US",
+    "count": 5,
+    "play_login_completed_by_user": true,
+    "installer": "com.android.vending",
+    "capture_manifest": "../../en-US/screenshots-0.42.0/manifest.json",
+    "submission_date": "2026-11-30",
+    "submitted_change_count": 1,
+    "submitted_change": "en-US default store listing: phone screenshots",
+    "korean_screenshots_unchanged_verified": true,
+    "public_publication_verified": false,
+    "managed_publishing": false,
+    "emulator_display_restored": true,
+    "play_login_status": "completed by user; license prompt resolved through official Play update"
   },
   "analytics": {
     "status": "baseline and campaign metadata recorded; no automatic collector or new SDK",
@@ -42,7 +54,13 @@
       "short-en.json",
       "ScrapGuard-0.42.0-46.apk",
       "publication-status.json",
-      "README.md"
+      "README.md",
+      "screenshots-en/01-robot-battle.png",
+      "screenshots-en/02-robot-assembly.png",
+      "screenshots-en/03-skills.png",
+      "screenshots-en/04-workshop.png",
+      "screenshots-en/05-robot-codex.png",
+      "screenshots-en/manifest.json"
     ],
     "copy_verified": true
   }

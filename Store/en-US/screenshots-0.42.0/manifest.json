@@ -1,0 +1,63 @@
+{
+  "captured_on": "2026-11-30",
+  "package": "io.github.hwangyeonjoon.scrapguard",
+  "version": "0.42.0",
+  "version_code": 46,
+  "installer": "com.android.vending",
+  "locale": "en-US",
+  "source": "Google Play production app, normal local-demo gameplay on emulator-5554",
+  "capture": "Native ADB PNG screencap; no crops, overlays, generated gameplay or development QA fixtures",
+  "progression": "Fresh local demo; normal first-operation play; basic Assault Walker piloted; operation ended from pause after 01:01",
+  "display": {
+    "capture_width": 1080,
+    "capture_height": 1920,
+    "original_width": 1080,
+    "original_height": 2220,
+    "original_restored": true,
+    "density_unchanged": 440
+  },
+  "store_order": [
+    "01-robot-battle.png",
+    "02-robot-assembly.png",
+    "03-skills.png",
+    "04-workshop.png",
+    "05-robot-codex.png"
+  ],
+  "files": [
+    {
+      "file": "01-robot-battle.png",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 1991649,
+      "sha256": "e1e630437bab4c4986a48ba7a13d9d2e079a440edcab5ee8d21adb3fd1423a7e"
+    },
+    {
+      "file": "02-robot-assembly.png",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 531730,
+      "sha256": "a9b3c7cad1639783d69ba3053aa3285c568b3535af88ae64c1c9f473e13214c2"
+    },
+    {
+      "file": "03-skills.png",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 424352,
+      "sha256": "ed877641c9e9c9bc15d24d0f237781c240cf0dead50889761a7efe090ecd0919"
+    },
+    {
+      "file": "04-workshop.png",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 468409,
+      "sha256": "3ce4421ed33899da0b288fa82aee83fd546735830158c8da629f4954aaf912cd"
+    },
+    {
+      "file": "05-robot-codex.png",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 712654,
+      "sha256": "af23d54ee7dadf3cd0fbada4b53b67b04892381248e2eb8fe93b819862ac5e16"
+    }
+  ]
+}
