@@ -1,0 +1,6 @@
+A clearer workshop and robot assembly screen.
+New artwork for energy capsules, repair packs and robot parts.
+Track the parts you need and collect during battle.
+Assembly is highlighted when parts are ready, and support parts now appear on your robot.
+Choose a new robot goal after each run.
+Improved readability in Korean and English.

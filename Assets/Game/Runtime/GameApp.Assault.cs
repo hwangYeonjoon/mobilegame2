@@ -68,7 +68,7 @@ namespace ScrapGuard
         {
             if(combat==null||battlePaused||networkBusy||!combat.RobotEnabled)return;
             if(RobotPromptActive){RobotAssembler(robotPromptDesign);return;}
-            if(!combat.RobotPlanned){RobotAssembler(robotTargetDesign);return;}
+            if(combat.CanPlanRobot(robotTargetDesign,true)||!combat.RobotPlanned){RobotAssembler(robotTargetDesign);return;}
             if(!combat.ActivateMachine())return;recorder.Machine();dragging=false;RenderBattle();
         }
         void RenderUnifiedNotice()
@@ -135,6 +135,7 @@ namespace ScrapGuard
             machineButton.image.color=combat.CanActivateMachine?Ui.Mint:Ui.Raised;
             salvageText.color=combat.CanActivateMachine?Ui.Background:Ui.Ink;
             if(RobotPromptActive){salvageText.text="눌러서 특화형 제작";machineButton.image.color=Color.Lerp(Ui.Mint,Ui.Gold,(Mathf.Sin(Time.unscaledTime*4)+1)*.5f);salvageText.color=Ui.Background;}
+            RenderSalvageExperience();
             machineFill.rectTransform.sizeDelta=new Vector2(155*Mathf.Clamp01(combat.Salvage/(float)combat.MachineCost),3);
             for(int i=0;i<2;i++){wingDrones[i].gameObject.SetActive(combat.SkillEvolved(3));wingDrones[i].anchoredPosition=new Vector2(combat.Position.x+(i==0?-75:75)-10,-combat.Position.y+54);}
             objectiveBearing.text="";

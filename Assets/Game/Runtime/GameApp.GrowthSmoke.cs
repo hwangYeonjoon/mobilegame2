@@ -12,7 +12,7 @@ namespace ScrapGuard
             DismissTitleScreen();CloseModal();
             Store.Change(e=>{e.State.gems=2000;e.State.gold=1800;e.State.parts=30;e.State.testProgress=true;return CommandResult.Ok("Isolated UI fixture, not human or balance evidence");});
             Show("home");yield return Capture("01-home-growth-ready");
-            ClickVisibleButton("강화 가능 ●");yield return Capture("02-upgrade-before");
+            ClickVisibleButton("강화");yield return Capture("02-upgrade-before");
             int attack=Catalog.Attack(State);ClickVisibleButton("강화");yield return Capture("03-upgrade-after");
             if(Catalog.Attack(State)<=attack||State.gold!=1500)smokeErrors.Add("Upgrade preview/action mismatch");
             string before=JsonUtility.ToJson(State);GrowthKitPanel();yield return Capture("04-kit-preview");

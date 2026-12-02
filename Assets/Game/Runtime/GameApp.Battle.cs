@@ -126,7 +126,7 @@ namespace ScrapGuard
             ultimateFill = Ui.Box(screen,351,943,79,3,Ui.Mint,false);
             dangerHint=Ui.Label(screen,"",24,804,492,27,15,Ui.Gold,TextAnchor.MiddleCenter);
             var dangerShadow=dangerHint.gameObject.AddComponent<Shadow>();dangerShadow.effectColor=Ui.Background;dangerShadow.effectDistance=new Vector2(1,-1);
-            SetupSupportButton();SetupFieldTask();SetupBattleFeedback();SetupOperationPresentation();SetupAssaultPresentation();
+            SetupSupportButton();SetupFieldTask();SetupBattleFeedback();SetupOperationPresentation();SetupAssaultPresentation();SetupSalvageExperience();
             foreach(RectTransform child in screen)
             {
                 if(child==arena.parent)continue;
@@ -278,12 +278,10 @@ namespace ScrapGuard
                 alive.Add(p.id); RectTransform view;
                 if (!pickupViews.TryGetValue(p.id, out view))
                 {
-                    view = pickupPool.Count > 0 ? pickupPool.Pop() : Ui.Box(pickupLayer, 0, 0, 9, 9, Ui.Mint).rectTransform;
+                    view = pickupPool.Count > 0 ? pickupPool.Pop() : SalvagePickupView.Create(pickupLayer);
                     view.gameObject.SetActive(true); pickupViews[p.id] = view;
                 }
-                view.anchoredPosition = new Vector2(p.position.x - 4, -p.position.y + 4); view.localEulerAngles = new Vector3(0, 0, 45);
-                view.localScale = Vector3.one * (p.part>=0?2.6f:p.heal ? 1.5f : p.xp > 2 ? 1.3f : 1);
-                var pickupImage=view.GetComponent<Image>();pickupImage.color=p.part>=0?Color.white:p.heal?Ui.Red:Ui.Mint;pickupImage.sprite=p.part>=0?InventoryArt.Equipment(p.part==0?0:p.part==1?1:6):null;if(p.part>=0)view.localEulerAngles=Vector3.zero;
+                view.GetComponent<SalvagePickupView>().Render(p,combat.Elapsed,visualBudget.Compact);
             }
             Recycle(pickupViews, pickupPool); alive.Clear();
             foreach (var h in combat.Hazards)
@@ -458,7 +456,7 @@ namespace ScrapGuard
             int stage=combat.Stage,next=ResultDestination(won,stage);
             bool final=won&&stage==Campaign.Count-1;
             string continuation=final?"60개 작전 완료 · 이제 주간 로봇 도전에 도전해요.":won?"다음은 작전 "+(next+1).ToString("D2")+" · "+Campaign.Regions[Campaign.Get(next).Region]:"작전 "+(stage+1).ToString("D2")+" · "+Catalog.StageNames[stage];
-            var card = Dialog(won ? "작전 "+(stage+1).ToString("D2")+" 완료!" : "정비하고 다시 도전해요", continuation, 745);
+            var card = Dialog(won ? "작전 "+(stage+1).ToString("D2")+" 완료!" : "정비하고 다시 도전해요", continuation, 845);
             Ui.Label(card, won ? Campaign.Regions[Campaign.Get(stage).Region]+" · 작전 성공" : "강화와 무료 연습으로 다음 도전을 준비해요", 24, 134, 444, 40, 19, won ? Ui.Mint : Ui.Gold, TextAnchor.MiddleCenter);
             Ui.Label(card, TimeLabel(receipt != null ? receipt.seconds : combat.Elapsed) + " 생존    " + (receipt != null ? receipt.kills : combat.Kills) + "마리 처치    Lv." + combat.Level, 24, 184, 444, 40, 17, Ui.Muted, TextAnchor.MiddleCenter);
             Ui.Box(card, 24, 249, 444, 82, Ui.Raised);
@@ -477,19 +475,20 @@ namespace ScrapGuard
             }
             if(receipt!=null && receipt.report!=null && receipt.report.taskCompleted)
                 Ui.Label(card,"현장 임무 보상 포함 · 골드 +"+(receipt.report.taskChoice==2?400:200)+" / 부품 +"+(receipt.report.taskChoice==2?4:2),24,334,444,25,12,Ui.Mint,TextAnchor.MiddleCenter);
-            Ui.Button(card,"전투 분석",24,360,combat.Challenge?444:214,51,BattleAnalysis,Ui.Mint,true,18);
-            if(!combat.Challenge)Ui.Button(card,"조립 로봇 · "+combat.RobotReport().Count+"종",254,360,214,51,()=>RobotHangar(true),Ui.Gold,true,18);
+            DrawNextRobotIdea(card,won,next);
+            Ui.Button(card,"전투 분석",24,460,combat.Challenge?444:214,51,BattleAnalysis,Ui.Raised,true,18);
+            if(!combat.Challenge)Ui.Button(card,"조립 로봇 · "+combat.RobotReport().Count+"종",254,460,214,51,()=>RobotHangar(true),Ui.Raised,true,18);
             bool canBonus = !State.lastResultBonus && State.lastResultGold > 0 && State.dailyRewardGold < 3 && State.lastResultDate == State.serviceDate;
-            Ui.Button(card, State.lastResultBonus ? "추가 보상 수령 완료" : "추가 골드 +50%  ·  " + (State.demoAdSkip || State.adSkip ? "광고 없이 받기" : Online?"광고 보고 받기":"체험 안내"), 24, 433, 444, 57,
+            Ui.Button(card, State.lastResultBonus ? "추가 보상 수령 완료" : "추가 골드 +50%  ·  " + (State.demoAdSkip || State.adSkip ? "광고 없이 받기" : Online?"광고 보고 받기":"체험 안내"), 24, 533, 444, 57,
                 () => RequestReward("result"), Ui.Raised, canBonus, 17);
             bool showSupport=combat.Support!=null && combat.SupportUsed && combat.Support.showIdentity && Online;
-            Ui.Button(card,final?"주간 로봇 도전 →":won?"다음 작전 "+(next+1).ToString("D2")+" 출격 →":"작전 "+(stage+1).ToString("D2")+" 다시 도전",24,519,444,62,()=>{combat=null;selectedStage=next;if(final)Show("weekly");else StartBattle(next);},Ui.Mint,true,23);
-            Ui.Button(card,Growth.CanUpgrade(State)?"강화 가능 · 확인":"강화 화면",24,591,214,34,()=>{combat=null;selectedStage=next;Show("growth");},Ui.Raised,true,16);
-            if(!won)Ui.Button(card,"실패 원인 · 무료 연습",254,591,214,34,()=>{combat=null;StartBattle(stage,false,CombatTraining.RetryMode(State,stage));},Ui.Raised,true,15);
-            else if(showSupport)Ui.Button(card,"지원 동료의 전시실",254,591,214,34,()=>{Track("profile_source","support_result");StartCoroutine(LoadPublic(combat.Support.owner));},Ui.Raised,true,14);
-            else Ui.Button(card,"로봇 도감 · 다음 목표",254,591,214,34,()=>{combat=null;Show("robots");},Ui.Raised,true,15);
-            Ui.Button(card, "정비소로 돌아가기", 24, 632, 444, 51, () => { combat = null; Show("home"); }, Ui.Panel, true, 16);
-            Ui.Button(card,ratedRun==combat.RunId?"플레이 의견 저장 완료":"플레이 의견 남기기 · 선택",24,693,444,32,CombatOpinion,Ui.Panel,ratedRun!=combat.RunId,15);
+            Ui.Button(card,final?"주간 로봇 도전 →":won?"다음 작전 "+(next+1).ToString("D2")+" 출격 →":"작전 "+(stage+1).ToString("D2")+" 다시 도전",24,619,444,62,()=>{combat=null;selectedStage=next;if(final)Show("weekly");else StartBattle(next);},Ui.Mint,true,23);
+            Ui.Button(card,Growth.CanUpgrade(State)?"강화 가능 · 확인":"강화 화면",24,691,214,34,()=>{combat=null;selectedStage=next;Show("growth");},Ui.Raised,true,16);
+            if(!won)Ui.Button(card,"실패 원인 · 무료 연습",254,691,214,34,()=>{combat=null;StartBattle(stage,false,CombatTraining.RetryMode(State,stage));},Ui.Raised,true,15);
+            else if(showSupport)Ui.Button(card,"지원 동료의 전시실",254,691,214,34,()=>{Track("profile_source","support_result");StartCoroutine(LoadPublic(combat.Support.owner));},Ui.Raised,true,14);
+            else Ui.Button(card,"로봇 도감 · 다음 목표",254,691,214,34,()=>{combat=null;Show("robots");},Ui.Raised,true,15);
+            Ui.Button(card, "정비소로 돌아가기", 24, 732, 444, 51, () => { combat = null; Show("home"); }, Ui.Panel, true, 16);
+            Ui.Button(card,ratedRun==combat.RunId?"플레이 의견 저장 완료":"플레이 의견 남기기 · 선택",24,793,444,32,CombatOpinion,Ui.Panel,ratedRun!=combat.RunId,15);
             card.GetChild(2).gameObject.SetActive(false);
         }
     }

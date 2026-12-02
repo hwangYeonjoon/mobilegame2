@@ -1,0 +1,9 @@
+{
+  "result": "Passed",
+  "total": "188",
+  "passed": "188",
+  "failed": "0",
+  "skipped": "0",
+  "duration": "68.7447055",
+  "source": "Unity EditMode: 188 passed. Subsequent texture filtering and home image sizing are checked by final builds and runtime visual QA."
+}

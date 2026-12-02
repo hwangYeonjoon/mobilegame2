@@ -49,7 +49,7 @@ namespace ScrapGuard
                 if(activeBattleNotice!="")noticeUntil=combat.Elapsed+2;
             }
             if(combat.Level>lastFeedbackLevel)FeedbackSound(growthSound);
-            else if(combat.Xp>lastFeedbackXp && combat.Elapsed>=nextPickupAudio){nextPickupAudio=combat.Elapsed+.16f;FeedbackSound(pickupSound);}
+            else if(combat.Xp>lastFeedbackXp && combat.Elapsed>=nextPickupAudio){nextPickupAudio=combat.Elapsed+.16f;FeedbackSound(pickupSound);particles.Burst(combat.Position,2,Ui.Mint,32,2);}
             lastFeedbackLevel=combat.Level;lastFeedbackXp=combat.Xp;
             streakLabel.text=streak>=10 && combat.Elapsed-lastStreakKill<2.5f?streak+" 연속 처치"+(streak>=10?" · 고철 소나기!":""):"";
         }

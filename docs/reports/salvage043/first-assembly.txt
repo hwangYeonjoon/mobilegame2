@@ -1,0 +1,5 @@
+Automated seed 17, not human validation
+firstCraft=17.73341
+firstRide=17.73341
+seconds=90.0323
+kills=347

@@ -6,7 +6,7 @@ namespace ScrapGuard
     public static class CurrencyArt
     {
         static readonly Sprite[] icons = new Sprite[3];
-        public static readonly string[] Names = { "골드", "보석", "부품" };
+        public static readonly string[] Names = { "골드", "보석", "강화 부품" };
         public static Color Tint(int kind) { return kind == 0 ? Ui.Gold : kind == 1 ? Ui.Mint : Ui.Blue; }
         public static Sprite Icon(int kind)
         {

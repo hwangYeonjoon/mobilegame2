@@ -1,0 +1,11 @@
+{
+  "total": 1,
+  "passed": 1,
+  "cases": [
+    {
+      "file": "runtime-replay-salvage.json",
+      "passed": true,
+      "detail": "Unity -> .NET replay: PASS kills=347/347 machines=2/2 hp=1180/1180"
+    }
+  ]
+}

@@ -69,38 +69,40 @@ namespace ScrapGuard
             battlePaused=true;dragging=false;robotTargetDesign=design;
             int main=RobotAssembly.Frame(design),sub=RobotAssembly.Support(design),rank=combat.RobotRank(design);var parts=combat.RobotParts;var cost=combat.RobotRecipe(design);
             bool craft=combat.CanPlanRobot(design,true),available=combat.RobotAvailable(design),board=combat.CanActivateMachine;
-            var card=Dialog("어떤 로봇을 만들까요?",RobotSituation(main),850);
+            var card=Dialog("로봇 조립", "이번 전투에서 회수한 부품으로 만들어요",850);
             var close=card.GetChild(2).GetComponent<Button>();close.onClick.RemoveAllListeners();close.onClick.AddListener(()=>{FinishRobotMenu("close",design);battlePaused=false;CloseModal();});
-            RobotRigView.Draw(card,24,120,176,design,rank,BattleRobotStyle(main));
-            Ui.Label(card,design==RobotSeason.Seeker?RobotAssembly.Name(design):RobotAssembly.Frames[main],212,132,256,35,23,RobotRigView.Accent(main));
-            Ui.Label(card,design==RobotSeason.Seeker?"단일 적 추적 포격\n범위 피해 없음 · 느린 이동":RobotAssembly.Role(main)+"\n"+RobotAssembly.Tradeoff(main),212,178,256,76,16,Ui.Ink);
-            Ui.Label(card,rank==0?(design==RobotAssembly.DefaultDesign?"기본형 사용 가능":"미제작"):rank==1?"특화형 보유":"완성형 보유",212,267,256,26,16,Ui.Gold);
-            for(int i=0;i<3;i++){int pick=i;Ui.Button(card,RobotAssembly.Frames[i],24+i*150,318,144,50,()=>RobotAssembler(pick==main?design:pick*4+1),main==i?Ui.Mint:Ui.Raised,true,16);}
-            Ui.Button(card,"보조: "+new[]{"관통탄 추가","이동·범위 증가","소형 보호막","단일 목표 유도 포격"}[sub]+(robotSupportOptions?"  ▴":"  변경 ▾"),24,386,444,42,()=>{robotSupportOptions=!robotSupportOptions;RobotAssembler(design);},Ui.Raised,true,16);
-            if(robotSupportOptions)for(int i=0;i<3;i++){int pick=i;Ui.Button(card,new[]{"관통탄","이동·범위","보호막"}[i],24+i*150,440,144,42,()=>{robotSupportOptions=false;RobotAssembler(main*3+pick+1);},sub==i?Ui.Mint:Ui.Raised,true,16);}
-            if(robotSupportOptions&&main==0)Ui.Button(card,"유도 포신 · "+(combat.SeekerUnlocked?"선택":"공방에서 영구 제작"),24,487,444,36,()=>{robotSupportOptions=false;RobotAssembler(RobotSeason.Seeker);},Ui.Blue,combat.SeekerUnlocked,15);
-            float y=robotSupportOptions?535:444;
-            string recipe="";for(int i=0;i<3;i++)if(cost[i]>0)recipe+=(recipe.Length>0?"\n":"")+RobotAssembly.Parts[i]+" 필요 "+cost[i]+"개 · 보유 "+parts[i]+"개";
-            Ui.Label(card,rank<2?(rank==0?"특화형 제작":"완성형 강화")+"\n"+recipe:"완성형 · 재탑승에는 고철만 사용",24,y,444,76,17,craft?Ui.Mint:Ui.Gold,TextAnchor.MiddleCenter);
-            string action=board?"탑승":"선택 후 전투로";
-            bool upgrade=rank==0&&craft;
-            string primary=upgrade?"특화형 제작하고 "+(board?"탑승":"선택"):available?action:"부품 수집 목표로 선택";
-            Ui.Button(card,primary,24,y+92,444,58,()=>
+            var preview=RobotRigView.Draw(card,24,116,176,design,Mathf.Max(1,rank),BattleRobotStyle(main));
+            preview.gameObject.AddComponent<HangarRobotMotion>();
+            Ui.Label(card,RobotAssembly.Name(design),212,130,256,55,23,RobotRigView.Accent(main));
+            Ui.Label(card,design==RobotSeason.Seeker?"단일 적 추적 포격\n느린 이동":RobotAssembly.Role(main)+"\n"+RobotAssembly.Tradeoff(main),212,194,256,67,17,Ui.Ink);
+            Ui.Label(card,rank==0?"첫 조립":rank==1?"특화형 보유":"완성형 보유",212,271,256,28,16,Ui.Gold);
+            DrawRecipeCards(card,cost,parts,318);
+            Ui.Label(card,rank>=2?"완성형 · 재탑승에는 고철만 사용":craft?"부품 준비 완료":"밝은 부품을 회수해 빈칸을 채우세요",24,416,444,29,17,craft?Ui.Mint:Ui.Muted,TextAnchor.MiddleCenter);
+            bool upgrade=rank<2&&craft;
+            string primary=upgrade?(rank==0?"특화형 제작하고 ":"완성형 제작하고 ")+(board?"탑승":"선택"):available?(board?"탑승":"선택 후 전투로"):"이 부품을 모으러 가기";
+            Ui.Button(card,primary,24,459,444,62,()=>
             {
                 if(!available&&!upgrade){FinishRobotMenu("target",design);battlePaused=false;CloseModal();RenderBattle();return;}
                 ConfirmRobotPlan(design,upgrade);
-            },Ui.Mint,true,19);
-            if(rank==1&&craft)Ui.Button(card,"완성형 제작하고 "+(board?"탑승":"선택"),24,y+160,444,43,()=>ConfirmRobotPlan(design,true),Ui.Gold,true,16);
-            else if(rank==0&&craft&&available)Ui.Button(card,"부품을 아끼고 기본형 "+(board?"탑승":"선택"),24,y+160,444,43,()=>ConfirmRobotPlan(design,false),Ui.Raised,true,15);
+            },Ui.Mint,true,21);
+            if(upgrade&&available)Ui.Button(card,board?"부품을 아끼고 현재 기체 탑승":"부품을 아끼고 현재 기체 선택",24,532,444,43,()=>ConfirmRobotPlan(design,false),Ui.Raised,true,16);
+            Ui.Button(card,robotSupportOptions?"다른 조합 접기 ▴":"기체·보조 부품 바꾸기 ▾",24,594,444,43,()=>{robotSupportOptions=!robotSupportOptions;RobotAssembler(design);},Ui.Raised,true,17);
+            if(robotSupportOptions)
+            {
+                for(int i=0;i<3;i++){int pick=i;Ui.Button(card,RobotAssembly.Frames[i],24+i*150,647,144,40,()=>RobotAssembler(pick==main?design:pick*4+1),main==i?Ui.Mint:Ui.Raised,true,15);}
+                for(int i=0;i<3;i++){int pick=i;Ui.Button(card,new[]{"관통탄","이동·범위","보호막"}[i],24+i*150,698,144,40,()=>RobotAssembler(main*3+pick+1),sub==i?Ui.Blue:Ui.Raised,true,16);}
+                if(main==0&&combat.SeekerUnlocked)Ui.Button(card,"유도 포신",24,748,444,30,()=>RobotAssembler(RobotSeason.Seeker),Ui.Raised,true,15);
+            }
             string status=board?"탑승 시 고철 "+combat.MachineCost+"개 사용":combat.MachineRecovery>0?"탑승 대기 "+Mathf.CeilToInt(combat.MachineRecovery)+"초 · 설계 선택은 지금 가능":"탑승에 고철 "+combat.MachineCost+"개 필요 · 보유 "+combat.Salvage+"개";
-            Ui.Label(card,status+"\n재탑승은 짧게 · 설계 변경은 길게 누르기",24,786,444,58,14,Ui.Muted,TextAnchor.MiddleCenter);
+            Ui.Label(card,status,24,790,444,42,14,Ui.Muted,TextAnchor.MiddleCenter);
         }
+
         string RobotRecoveryHint()
         {
             if(combat==null||combat.RobotRank(robotTargetDesign)>=2)return "";
             var cost=combat.RobotRecipe(robotTargetDesign);var stock=combat.RobotParts;int needed=-1;
             for(int i=0;i<3;i++)if(stock[i]<cost[i]&&(needed<0||cost[i]-stock[i]>cost[needed]-stock[needed]))needed=i;
-            if(needed<0)return "부품 준비 완료 · 합체 버튼을 길게 눌러 제작";
+            if(needed<0)return "부품 준비 완료 · 아래 조립 버튼을 누르세요";
             foreach(var pickup in combat.Pickups)if(pickup.part==needed)return BattleBearing(pickup.position)+" 떨어진 "+RobotAssembly.Parts[needed]+" 회수 · "+(cost[needed]-stock[needed])+"개 더 필요";
             Enemy target=null;float nearest=float.MaxValue;
             foreach(var enemy in combat.Enemies)if(enemy.hp>0&&RobotAssembly.PartFor(enemy)==needed){float d=V2.Distance(combat.Position,enemy.position);if(d<nearest){nearest=d;target=enemy;}}

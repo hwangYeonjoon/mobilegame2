@@ -9859,6 +9859,114 @@
     {
       "ko": "7일차",
       "en": "Day 7"
+    },
+    {
+      "ko": "이번 전투에서 회수한 부품으로 만들어요",
+      "en": "Build with parts collected in this battle"
+    },
+    {
+      "ko": "단일 적 추적 포격\n느린 이동",
+      "en": "Tracks one target\nSlow movement"
+    },
+    {
+      "ko": "첫 조립",
+      "en": "First assembly"
+    },
+    {
+      "ko": "부품 준비 완료",
+      "en": "Parts ready"
+    },
+    {
+      "ko": "밝은 부품을 회수해 빈칸을 채우세요",
+      "en": "Collect glowing parts to fill the slots"
+    },
+    {
+      "ko": "이 부품을 모으러 가기",
+      "en": "Return to collect parts"
+    },
+    {
+      "ko": "부품을 아끼고 현재 기체 탑승",
+      "en": "Keep parts · Pilot current robot"
+    },
+    {
+      "ko": "다른 조합 접기 ▴",
+      "en": "Hide other builds ▴"
+    },
+    {
+      "ko": "기체·보조 부품 바꾸기 ▾",
+      "en": "Change frame & support ▾"
+    },
+    {
+      "ko": "유도 포신",
+      "en": "Seeker cannon"
+    },
+    {
+      "ko": "부품 준비 완료 · 아래 조립 버튼을 누르세요",
+      "en": "Parts ready · Tap Assemble below"
+    },
+    {
+      "ko": "완성형 보유 · 고철을 모아 다시 탑승",
+      "en": "Complete build · Collect Scrap to pilot again"
+    },
+    {
+      "ko": "부품 완성! 아래 조립 버튼을 누르세요",
+      "en": "Parts ready! Tap Assemble below"
+    },
+    {
+      "ko": " · 전투 부품 회수",
+      "en": " · Collect battle parts"
+    },
+    {
+      "ko": "로봇 조립 준비!",
+      "en": "Assemble robot!"
+    },
+    {
+      "ko": "첫 목표 · 내 로봇 조립",
+      "en": "First goal · Build your robot"
+    },
+    {
+      "ko": "이번 출격에서 만들 로봇",
+      "en": "Your next robot"
+    },
+    {
+      "ko": "적 처치",
+      "en": "Defeat enemies"
+    },
+    {
+      "ko": "움직이면 자동 공격 · 떨어진 부품을 모아보세요",
+      "en": "Move to auto-attack · Collect dropped parts"
+    },
+    {
+      "ko": "조립 목표 바꾸기",
+      "en": "Choose another robot"
+    },
+    {
+      "ko": "작전 지도 · ",
+      "en": "Mission map · "
+    },
+    {
+      "ko": "첫 로봇 만들러 출격 →",
+      "en": "Deploy & build your first robot →"
+    },
+    {
+      "ko": "회수한 부품으로 전투 중 조립해요",
+      "en": "Collect parts and assemble during battle"
+    },
+    {
+      "ko": "다음에 만들 로봇",
+      "en": "Try this robot next"
+    },
+    {
+      "ko": "이 조합을 목표로",
+      "en": "Choose this build"
+    },
+    {
+      "ko": "강화 부품",
+      "en": "Upgrade parts"
+    },
+    {
+      "ko": "부품을 아끼고 현재 기체 선택",
+      "en": "Keep parts · Select current robot"
     }
   ]
 }

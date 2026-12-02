@@ -11,10 +11,11 @@ namespace ScrapGuard.Editor
             importer.textureType = TextureImporterType.Default;
             importer.textureShape = TextureImporterShape.Texture2D;
             importer.alphaSource = TextureImporterAlphaSource.FromInput;
-            importer.alphaIsTransparency = true; importer.mipmapEnabled = false;
+            bool scaledRobot=assetPath.Contains("RobotFrame-")||assetPath.Contains("RobotSeeker-")||assetPath.Contains("RobotStyles-")||assetPath.Contains("RobotRescue-");
+            importer.alphaIsTransparency = true; importer.mipmapEnabled = scaledRobot;
             importer.npotScale = TextureImporterNPOTScale.None; importer.isReadable = false;
-            importer.filterMode = FilterMode.Bilinear; importer.wrapMode = TextureWrapMode.Clamp;
-            importer.maxTextureSize = (assetPath.Contains("SalvageMachine")||assetPath.Contains("RobotFrame-")||assetPath.Contains("RobotSeeker-"))?512:assetPath.Contains("ContinuousFloor")?1024:2048;
+            importer.filterMode = scaledRobot?FilterMode.Trilinear:FilterMode.Bilinear; importer.wrapMode = TextureWrapMode.Clamp;
+            importer.maxTextureSize = assetPath.Contains("Pickup-")?256:(assetPath.Contains("SalvageMachine")||assetPath.Contains("RobotFrame-")||assetPath.Contains("RobotSeeker-"))?512:assetPath.Contains("ContinuousFloor")?1024:2048;
             if(assetPath.Contains("ContinuousFloor")){importer.textureType=TextureImporterType.Default;importer.wrapMode=TextureWrapMode.Mirror;} importer.textureCompression = TextureImporterCompression.Uncompressed;
             var android = importer.GetPlatformTextureSettings("Android");
             android.overridden = true; android.maxTextureSize = CompactAndroidAtlas(assetPath)?1024:importer.maxTextureSize;

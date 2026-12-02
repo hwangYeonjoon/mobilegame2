@@ -83,7 +83,7 @@ namespace ScrapGuard
             if(combat.RobotRank(9)!=1||combat.MachineTime>0||battlePaused)smokeErrors.Add("Without scrap, crafting selects and returns without a fake boarding");
             RobotAssembler(9);robotSupportOptions=true;RobotAssembler(9);yield return Capture("robot-support-options");CloseModal();
             OpenBattle(0,"robot-target-fixture",17,false);battlePaused=true;RobotAssembler(1);
-            foreach(var button in modal.GetComponentsInChildren<UnityEngine.UI.Button>())if(button.GetComponentInChildren<UnityEngine.UI.Text>().text=="부품 수집 목표로 선택"){button.onClick.Invoke();break;}
+            foreach(var button in modal.GetComponentsInChildren<UnityEngine.UI.Button>())if(button.GetComponentInChildren<UnityEngine.UI.Text>().text=="이 부품을 모으러 가기"){button.onClick.Invoke();break;}
             if(battlePaused||combat.RobotPlansBuilt!=0||combat.RobotPartsSpent!=0||robotTargetDesign!=1)smokeErrors.Add("Target selection must not manufacture missing parts");
             // Fresh ready state preserves selected plan, without advancing or altering a live user's run.
             OpenBattle(0,"robot-quick-fixture",17,false);battlePaused=false;CloseModal();

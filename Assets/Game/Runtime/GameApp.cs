@@ -44,6 +44,8 @@ namespace ScrapGuard
             profile=Path.Combine(Application.persistentDataPath,"qa-profile.json");
 #if SCRAP_QA_MANUAL
             args=Array.Empty<string>();
+#elif SCRAP_QA_SALVAGE
+            args=new[]{"-smoke","-salvageSmoke","-smokeOutput",Path.Combine(Application.persistentDataPath,"Salvage043")};
 #elif SCRAP_QA_LOCALIZATION
             args=new[]{"-smoke","-localizationSmoke","-smokeOutput",Path.Combine(Application.persistentDataPath,"Localization")};
 #elif SCRAP_QA_NAVIGATION
@@ -66,7 +68,7 @@ namespace ScrapGuard
             args=new[]{"-smoke","-polishSoak","-smokeOutput",Path.Combine(Application.persistentDataPath,"PolishSoak")};
 #endif
 #endif
-#if SCRAP_QA_GROWTH || SCRAP_QA_REGIONAL || SCRAP_QA_PERFORMANCE || SCRAP_QA_ROBOT_SEASON || SCRAP_QA_NAVIGATION || SCRAP_QA_LOCALIZATION
+#if SCRAP_QA_GROWTH || SCRAP_QA_REGIONAL || SCRAP_QA_PERFORMANCE || SCRAP_QA_ROBOT_SEASON || SCRAP_QA_NAVIGATION || SCRAP_QA_LOCALIZATION || SCRAP_QA_SALVAGE
             profile=Path.Combine(Application.persistentDataPath,"qa-growth-"+Guid.NewGuid().ToString("N")+".json");
 #endif
             Store = new ProfileStore(profile);
@@ -190,25 +192,6 @@ namespace ScrapGuard
                 walletAmounts[i].text=amounts[i].ToString("N0");
                 walletAmounts[i].resizeTextForBestFit=true;walletAmounts[i].resizeTextMinSize=14;walletAmounts[i].resizeTextMaxSize=21;
             }
-        }
-        void Home()
-        {
-            float height=MenuBottom-526;
-            var room=Ui.Box(screen,24,178,492,height,Ui.Panel).rectTransform;
-            float displayHeight=Mathf.Min(520,height-40),displayY=(height-displayHeight)/2;
-            WorkshopStage.Draw(room,0,displayY,492,displayHeight,Ui.Mint);
-            var art=CharacterArt.Draw(room,81,displayY+42,330,displayHeight-90,State.selectedHero,State.selectedSkin,Outfits.Active(State,State.selectedHero));
-            art.rectTransform.pivot=new Vector2(.5f,0);art.rectTransform.anchoredPosition=new Vector2(246,-displayY-displayHeight+58);
-            art.gameObject.AddComponent<ShowroomMotion>();
-            Ui.Label(room,"부수고 · 회수하고 · 합체하라",18,12,456,28,19,Ui.Mint,TextAnchor.MiddleCenter);
-            Ui.Label(room,Catalog.HeroNames[State.selectedHero]+"  Lv."+State.heroes[State.selectedHero].level,18,height-51,456,35,25,Ui.Ink,TextAnchor.MiddleCenter);
-            int goal=SavedRobotGoal;
-            Ui.Button(screen,goal==0?"어떤 로봇을 만들까요?  도감에서 목표 선택 →":"조립 목표 · "+RobotAssembly.Name(goal)+"  →",24,MenuBottom-338,492,58,()=>{Show("robots");if(goal!=0)RobotCodexDetail(goal);},Ui.Raised,true,18);
-            HomeCampaignProgress();
-            bool finished=State.clearedStages.Count>=Campaign.Count&&selectedStage==Campaign.Count-1;
-            Ui.Button(screen,finished?"주간 로봇 도전 →":"작전 "+(selectedStage+1).ToString("D2")+" 출격 →",24,MenuBottom-124,310,78,()=>{if(finished)Show("weekly");else CampaignLaunch();},Ui.Mint,true,24);
-            Ui.Button(screen,Growth.CanUpgrade(State)?"강화 가능 ●":"강화",348,MenuBottom-124,168,78,()=>Show("growth"),Growth.CanUpgrade(State)?Ui.Gold:Ui.Raised,true,21);
-            Ui.Label(screen,"강화는 골드·공용 부품 · 로봇 부품은 전투에서 회수",24,MenuBottom-36,492,30,14,Ui.Muted,TextAnchor.MiddleCenter);
         }
         void HomeActivities()
         {
