@@ -3,7 +3,7 @@
   "build": 48,
   "rules": 31,
   "minimumBuild": 48,
-  "status": "implemented and locally verified; not deployed",
+  "status": "Play production review submitted; isolated review backend verified; not publicly released",
   "core": {
     "passed": 139,
     "total": 139
@@ -32,8 +32,18 @@
     "machines": 0,
     "hp": 1299.5
   },
+  "release": {
+    "checkedAt": "2026-12-03T12:43:00+09:00",
+    "playReviewSubmitted": true,
+    "playQuickChecks": "pending indicator cleared; changes under review",
+    "managedPublishing": true,
+    "publicRelease": false,
+    "productionBackendPromoted": false,
+    "productionCouponsActive": false,
+    "reviewHttpsVerification": "PASS"
+  },
   "limitations": [
-    "No production activation or Play submission",
+    "Google approval, public release and production backend/coupon activation pending",
     "No physical Android touch/keyboard validation",
     "No measured human retention or conversion"
   ]

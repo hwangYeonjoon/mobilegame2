@@ -1,6 +1,6 @@
 # 채널별 이벤트 쿠폰
 
-2026-12-03 구현. **운영 서버·Play 배포 및 홍보 코드 활성화는 아직 하지 않았다.** 현재 공개 앱 0.43.0에는 쿠폰 화면이 없다. 개발 버전은 **0.44.0 / code 48 / 최소 호환 build 48 / 전투 규칙 31**이다. 여섯 번째 대원의 계정 데이터를 이전 앱이 읽지 못하므로 서버 최소 버전을 48보다 낮게 설정할 수 없다.
+2026-12-03 구현 및 **Play 프로덕션 심사 제출 완료**. 0.44.0은 아직 공개되지 않았고 운영 쿠폰도 활성화하지 않았다. 현재 공개 앱 0.43.0에는 쿠폰 화면이 없다. 제출 버전은 **0.44.0 / code 48 / 최소 호환 build 48 / 전투 규칙 31**이다. 여섯 번째 대원의 계정 데이터를 이전 앱이 읽지 못하므로 서버 최소 버전을 48보다 낮게 설정할 수 없다. 격리된 사전 검토 서버와 관리형 게시를 사용하며, [제출 상태·승인 후 전환 절차](38-release-044.md)를 따른다.
 
 ## 플레이어 동선
 
@@ -67,6 +67,7 @@ dotnet ScrapGuard.Server.dll --GAME_DB data/scrapguard.db --ops coupons
 - Unity 전투 입력을 .NET에서 재생해 처치 87, 로봇 탑승 0, 체력 1299.5가 일치했다.
 - 중복 쿠폰 오류 응답의 `state:null`을 Unity가 빈 객체로 읽는 문제를 수정했고, 오류만 있는 응답은 계정 캐시를 덮어쓰지 않도록 검사했다.
 - [검증 요약](reports/coupons044/verification.json), 로컬 원본은 `TestResults/coupons-rivet-*`와 `Logs/coupons-rivet-*`에 있다.
+- 서명된 Android AAB 검증 후 Play에 업로드했다. 별도 검토 DB를 사용하는 공개 HTTPS 경로에서 리벳 지급/선택, 500골드·5부품, 요청 재전송 무중복, 다른 채널 코드 중복 차단을 확인했다. 운영 DB에는 검증 계정을 만들지 않았다. [원격 검증 요약](reports/coupons044/review-https.json).
 - 런타임 검증은 `-smoke -couponSmoke -couponEndpoint http://127.0.0.1:PORT -profilePath ISOLATED/profile.json -smokeOutput OUTPUT`를 사용한다. 별도 로컬 DB에 `SGYT`/`SGTT`를 리벳(hero=5)·골드 500·부품 5로 등록해야 한다. 운영 서버 대상으로 실행되지 않도록 루프백 주소만 허용한다.
 
 공개 스토어 앱·운영 서버의 쿠폰 지급, Android 실물 기기의 키보드·터치, 실제 유입/재방문 효과는 이 로컬 검증의 결과가 아니다.

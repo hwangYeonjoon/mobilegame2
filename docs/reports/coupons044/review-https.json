@@ -1,0 +1,16 @@
+{
+  "observedOn": "2026-12-03",
+  "result": "PASS",
+  "build": 48,
+  "transport": "public HTTPS",
+  "environment": "isolated review snapshot",
+  "rivetUnlocked": true,
+  "rivetSelected": true,
+  "goldGranted": 500,
+  "partsGranted": 5,
+  "requestRetryIdempotent": true,
+  "crossChannelDuplicateBlocked": true,
+  "legacyRules": 30,
+  "productionAccountCreated": false,
+  "evidence": "Lightsail terminal output from Tools/verify_review044.py; original /opt/scrapguard-review044/verification.json remains on deployment host"
+}
