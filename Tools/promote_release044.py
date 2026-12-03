@@ -130,7 +130,7 @@ def main():
     after = inspect(API)
     assert next(m['Source'] for m in after['Mounts'] if m['Destination']=='/data') == prepared['liveData']
     after_env = dict(s.split('=', 1) for s in after['Config']['Env'])
-    assert all(after_env.get(k) == v for k, v in current_env.items() if k not in allowed)
+    assert all(after_env.get(k) == str(v) for k, v in desired['environment'].items())
     for paused in ['true', 'false']:
         run('docker', 'exec', API, 'dotnet', 'ScrapGuard.Server.dll', '--ops', 'coupon-set',
             '--request-id', uuid.uuid4().hex, '--operator', 'release044', '--reason', 'Play 48 public release',
