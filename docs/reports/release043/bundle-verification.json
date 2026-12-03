@@ -1,0 +1,25 @@
+{
+  "package": "io.github.hwangyeonjoon.scrapguard",
+  "version": "0.43.0",
+  "versionCode": 47,
+  "debuggable": false,
+  "minSdk": 26,
+  "targetSdk": 36,
+  "abi": "arm64-v8a",
+  "bytes": 115256048,
+  "sha256": "6122ccbf821818d6ce3de9a7f7439111b3fee7db25ada23fb4959e9b6bd73981",
+  "uploadCertificateSha256": "69A6C3D01E32739E42B0AC1370B0D9D3B88F7503765EE903182DB24D0EFF07F5",
+  "bundletoolValidated": true,
+  "jarSignatureVerified": true,
+  "elf16Kb": true,
+  "nativeLibraries": [
+    "base/lib/arm64-v8a/libc++_shared.so",
+    "base/lib/arm64-v8a/libgame.so",
+    "base/lib/arm64-v8a/libil2cpp.so",
+    "base/lib/arm64-v8a/libmain.so",
+    "base/lib/arm64-v8a/libswappywrapper.so",
+    "base/lib/arm64-v8a/libunity.so"
+  ],
+  "path": "Builds/Android/ScrapGuard-0.43.0-47.aab",
+  "sourceCommit": "41be6d09d23a8577f9a5fadafa0574914441c531"
+}

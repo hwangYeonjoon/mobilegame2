@@ -1,0 +1,27 @@
+{
+  "observedAt": "2026-12-03T09:52:00+09:00",
+  "package": "io.github.hwangyeonjoon.scrapguard",
+  "trackId": "4697550166870366653",
+  "releaseId": "5",
+  "releaseName": "0.43.0 (47) - Robot assembly & salvage",
+  "versionCode": 47,
+  "productionRolloutPercent": 100,
+  "existingTargetCountries": 7,
+  "managedPublishing": false,
+  "submitted": true,
+  "status": "review-request-accepted; quick-checks-running",
+  "published": false,
+  "blockingErrors": 0,
+  "warnings": [
+    "deobfuscation file missing",
+    "native debug symbols missing"
+  ],
+  "supportedDevicesRemoved": 0,
+  "newInstallSizeDisplayed": "114 MB",
+  "newInstallDeltaDisplayed": "+9.02 MB",
+  "notesLanguages": [
+    "ko-KR",
+    "en-US"
+  ],
+  "observedConfirmation": "검토를 위해 변경사항 1개를 전송했습니다."
+}

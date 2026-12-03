@@ -1,6 +1,6 @@
 # 0.43.0 · 회수와 로봇 조립 화면
 
-개발 버전 **0.43.0 / Android code 47 / 전투 규칙 30**. Play 업로드는 아직 하지 않았다. 2026-12-02 확인한 공개 버전은 0.42.0 (46)이다.
+업데이트 **0.43.0 / Android code 47 / 전투 규칙 30**. 2026-12-03 기존 업로드 키 확인과 서명 AAB 검증을 마치고 프로덕션 100% 출시를 심사 제출했다. 현재는 Google 빠른 검사·심사 단계이며 공개 완료가 아니다. [배포 기록](35-release-043.md).
 
 ## 반영한 내용
 
@@ -28,12 +28,10 @@
 - 이 컴퓨터의 Android 에뮬레이터를 화면 제어 도구에서 앱으로 연결하지 못해 Android 내부 실행 검증은 완료하지 못했다. macOS 실행과 Android 패키지 검사 결과를 구분한다.
 - [검증 자료](reports/salvage043/README.md) · [생성 이미지와 최종 프롬프트](reports/salvage043/art-prompts.md)
 
-## 배포 차단 사유
+## 서명 및 배포
 
-현재 컴퓨터에는 `UserSettings/Signing/credentials.json`과 고철수호대의 기존 업로드 개인 키가 없다. `Downloads/appuploadkey/binteum-upload.jks`는 Play Console에서 다운로드한 고철수호대 업로드 인증서와 SHA-256이 일치하지 않는다. 다른 앱의 키로 대신 서명하거나 업로드 키를 재설정하지 않았다.
+이전에 이 컴퓨터에 서명 키가 없어 배포를 멈췄다. 2026-12-03 사용자가 제공한 `Downloads/Signing`의 기존 키와 Play 업로드 인증서가 일치함을 확인했다. 로컬 `UserSettings/Signing`에 소유자 전용 권한으로 준비했고 Git 제외 상태를 확인했다. 키·비밀번호는 로그나 저장소에 남기지 않았다.
 
-필요한 로컬 설정은 기존 배포 컴퓨터의 `UserSettings/Signing/credentials.json`과 그 설정이 가리키는 `UserSettings/Signing/scrapguard-upload.keystore`다. 기존 기록의 프로젝트 경로는 `/Users/kd-server/IdeaProjects/mobilegame2`다. 비밀번호는 채팅·로그·Git에 남기지 않는다. 인증서 공개 지문은 `69:A6:C3:D0:1E:32:73:9E:42:B0:AC:13:70:B0:D9:D3:B8:8F:75:03:76:5E:E9:03:18:2D:B2:4D:0E:FF:07:F5`다.
+`python3 Tools/build_signed_aab.py --production`으로 배포용 AAB를 만들고 bundletool 구조, JAR 서명, 업로드 인증서, 47 / 0.43.0, 디버그 비활성, ARM64, API 26~36, 네이티브 16KB 정렬을 검사했다. 이후 Play Console 프로덕션 트랙에 업로드하고 기존 7개국 100% 출시로 심사 제출했다. 상품·가격·국가 타기팅은 변경하지 않았다.
 
-키가 있는 컴퓨터에서는 소스를 최신화하고 `python3 Tools/build_signed_aab.py --check`, `python3 Tools/build_signed_aab.py --production`을 실행한다. 생성된 `Builds/Android/ScrapGuard-production.aab`의 47 / 0.43.0과 서명을 검증한 후 기존 프로덕션 트랙에 한국어·영어 출시 노트를 첨부하여 제출한다. 기존 국가·상품·가격을 유지한다. Google 심사 제출과 실제 공개를 구분하며, 운영 최신 버전 안내는 공개를 확인한 뒤에만 47로 바꾼다.
-
-출시 노트: `Store/ko-KR/release-notes-0.43.0.txt`, `Store/en-US/release-notes-0.43.0.txt`.
+운영 최신 버전 안내는 실제 공개를 확인할 때까지 46 / 0.42.0으로 유지한다. 출시 노트는 `Store/ko-KR/release-notes-0.43.0.txt`, `Store/en-US/release-notes-0.43.0.txt`에 있다.
