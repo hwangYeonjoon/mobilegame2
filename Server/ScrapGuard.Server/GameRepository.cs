@@ -57,7 +57,7 @@ public sealed partial class GameRepository
         InitializeRefunds(db,path);
         InitializeAds(db);
         InitializeOperations(db);
-        InitializeMetrics(db);InitializeContent(db);
+        InitializeMetrics(db);InitializeContent(db);InitializeCoupons(db);
     }
     SqliteConnection Open() { var db = new SqliteConnection(connectionString); db.Open(); return db; }
     static SqliteCommand Sql(SqliteConnection db, SqliteTransaction tx, string text, params (string, object)[] args)
@@ -134,7 +134,8 @@ public sealed partial class GameRepository
             int gold = a.State.gold, gems = a.State.gems, parts = a.State.parts, shards=a.State.coreShards;
             var blueprintBalances=Enumerable.Range(0,Campaign.Regions.Length).Select(i=>Workshop.Region(a.State,i).blueprints).ToArray();
             var e = new Economy(a.State, clock); CommandResult result;
-            if(command.type=="metrics_consent")result=SetMetricsConsent(db,tx,a,command.enabled);
+            if(command.type=="coupon_redeem")result=RedeemCoupon(db,tx,a,command.value);
+            else if(command.type=="metrics_consent")result=SetMetricsConsent(db,tx,a,command.enabled);
             else if (command.type == "battle_start")
             {
                 if (command.rulesVersion != Combat.RulesVersion) throw new ApiFault(409,"이전 버전에서 보낸 출격 요청이에요. 최신 상태에서 다시 출격해 주세요.");

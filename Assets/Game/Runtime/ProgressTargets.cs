@@ -21,6 +21,11 @@ namespace ScrapGuard
             for(int i=1;i<HeroCatalog.Count;i++)
             {
                 if(state.heroes[i].unlocked)continue;
+                if(i==HeroCatalog.Rivet)
+                {
+                    result.Add(new ProgressTarget{Kind="hero",Id=i,Title="자력 회수원 리벳",Current=0,Required=1,Detail="홍보 쿠폰으로 영구 해금"});
+                    continue;
+                }
                 int stage=HeroCatalog.All[i].RecruitStage;
                 int current=i==1?state.gems:i==2?state.attendanceCount:state.clearedStages.FindAll(s=>s<=stage).Count;
                 int required=i==1?1200:i==2?7:stage+1;

@@ -158,7 +158,14 @@ namespace ScrapGuard
             try
             {
                 var reply = JsonUtility.FromJson<ServerReply>(body);
-                if (reply != null) { if (status < 200 || status >= 300) reply.success = false; if (string.IsNullOrEmpty(reply.message)) reply.message = "서버 응답을 확인할 수 없어요."; return reply; }
+                if (reply != null)
+                {
+                    // Unity can materialize a JSON null nested object as an empty GameState.
+                    // Error-only replies must not replace a valid cached account with that object.
+                    if(reply.state!=null && (reply.state.heroes==null || reply.state.heroes.Count<3 || reply.state.equipped==null || reply.state.equipped.Count!=3))reply.state=null;
+                    if (status < 200 || status >= 300) reply.success = false;
+                    if (string.IsNullOrEmpty(reply.message)) reply.message = "서버 응답을 확인할 수 없어요."; return reply;
+                }
             }
             catch { }
             return new ServerReply { message = status == 429 ? "요청이 많아요. 잠시 뒤 다시 시도해 주세요." : "서버에 연결하지 못했어요. 미확인 거래는 다시 동기화할 수 있어요." };

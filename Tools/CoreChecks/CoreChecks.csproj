@@ -9,6 +9,7 @@
     <Compile Include="../../Assets/Tests/EditMode/CoreSpecification.cs" />
     <Compile Include="../../Assets/Tests/EditMode/WorkshopSpecification.cs" />
     <Compile Include="../../Assets/Tests/EditMode/ExpansionSpecification.cs" />
+    <Compile Include="../../Assets/Tests/EditMode/RivetSpecification.cs" />
     <Compile Include="../../Assets/Tests/EditMode/OutfitSpecification.cs" />
     <Compile Include="../../Assets/Tests/EditMode/FieldTaskSpecification.cs" />
     <Compile Include="../../Assets/Tests/EditMode/CommerceSpecification.cs" />

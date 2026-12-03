@@ -135,6 +135,7 @@ try
     RobotSeasonChecks.Run(folder,Check);
     ApexChecks.Run(folder,Check);
     IdentityChecks.Run(folder,Check);
+    CouponChecks.Run(folder,Check);
     RestorationChecks.Run(folder,Check);
     WardrobeChecks.Run(folder,Check);
     ReleaseChecks.Run(Check);

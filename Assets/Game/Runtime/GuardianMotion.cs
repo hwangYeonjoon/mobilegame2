@@ -4,7 +4,7 @@ namespace ScrapGuard
 {
     public static class GuardianMotion
     {
-        static readonly string[] Names={"Luke","Ray","Volt","Spark","Iris"};
+        static readonly string[] Names={"Luke","Ray","Volt","Spark","Iris","Rivet"};
         static readonly Sprite[,,] Frames=new Sprite[HeroCatalog.Count,3,6];
         public static Sprite Frame(int hero,int skin,int frame)
         {

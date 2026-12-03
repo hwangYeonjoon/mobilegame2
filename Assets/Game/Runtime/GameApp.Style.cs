@@ -54,7 +54,7 @@ namespace ScrapGuard
             for (int i = 0; i < HeroCatalog.Count; i++)
             {
                 int next = i;
-                Ui.Button(card,Catalog.HeroNames[i].Split(' ')[1],24+i*(450f/HeroCatalog.Count),130,450f/HeroCatalog.Count-6,43,
+                Ui.Button(card,Catalog.HeroNames[i].Substring(Catalog.HeroNames[i].LastIndexOf(' ')+1),24+i*(450f/HeroCatalog.Count),130,450f/HeroCatalog.Count-6,43,
                     () => Wardrobe(skin,next),i == hero ? Ui.Mint : Ui.Raised,true,17);
             }
             Color accent = skin == 1 ? Ui.Gold : skin == 2 ? Ui.Blue : Ui.Mint;

@@ -16,7 +16,7 @@ public sealed class ClientRelease
         };
         // A compatible backend hotfix can precede Play approval of its sibling app build.
         // Advertise only the version actually published; minimum and combat rules still gate requests.
-        if(!ReleaseRules.Valid(Policy) || Policy.latestBuild<AppRelease.MinimumBuild)
+        if(!ReleaseRules.Valid(Policy) || Policy.minimumBuild<AppRelease.MinimumBuild)
             throw new InvalidOperationException("Invalid client release configuration: minimum <= latest, valid version and a supported published build are required.");
     }
     public bool Accepts(string buildHeader,string rulesHeader)

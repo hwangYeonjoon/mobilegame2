@@ -23,7 +23,7 @@ static class ExpansionChecks
         var old=aa.state;old.heroes.RemoveRange(3,2);old.heroes[1].unlocked=true;old.heroes[1].level=13;old.gems=900;old.unlockedStage=29;
         for(int i=0;i<30;i++)old.clearedStages.Add(i);Fixture(aa.playerId,old);
         var migrated=repo.Bootstrap(a).state;
-        check(migrated.heroes.Count==5 && migrated.heroes[1].level==13 && migrated.gems==900 && migrated.unlockedStage==30,"server preserves v0.6 heroes and unlocks stage 31");
+        check(migrated.heroes.Count==HeroCatalog.Count && migrated.heroes[1].level==13 && migrated.gems==900 && migrated.unlockedStage==30,"server preserves v0.6 heroes and unlocks stage 31");
         foreach(int hero in new[]{3,4})
         {
             var recruit=new GameCommand("hero_recruit"){hero=hero};var granted=Apply(a,recruit);var retry=repo.Apply(a,recruit);

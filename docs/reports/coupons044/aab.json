@@ -1,0 +1,14 @@
+{
+  "version": "0.44.0",
+  "versionCode": 48,
+  "sha256": "f6e2a29ae66d3e01f0f649aecde908462ee76fdd65c53801ffd669e675de67a8",
+  "bytes": 118243275,
+  "signedUploadCertificate": "69:A6:C3:D0:1E:32:73:9E:42:B0:AC:13:70:B0:D9:D3:B8:8F:75:03:76:5E:E9:03:18:2D:B2:4D:0E:FF:07:F5",
+  "bundletool": "1.17.2",
+  "minSdk": 26,
+  "targetSdk": 36,
+  "debuggable": false,
+  "abi": "arm64-v8a",
+  "elf16kbLibraries": 6,
+  "deviceExecution": "not tested"
+}

@@ -9967,6 +9967,146 @@
     {
       "ko": "부품을 아끼고 현재 기체 선택",
       "en": "Keep parts · Select current robot"
+    },
+    {
+      "ko": "쿠폰 등록",
+      "en": "Redeem coupon"
+    },
+    {
+      "ko": "같은 캠페인의 보상은 서버 계정당 한 번만 받아요.",
+      "en": "Each campaign can be claimed once per server account."
+    },
+    {
+      "ko": "영상이나 커뮤니티에서 받은 코드를 입력하세요.\n다른 채널의 쿠폰도 같은 캠페인이면 중복 지급되지 않아요.",
+      "en": "Enter a code from a video or community.\nCodes from other channels in the same campaign share one reward."
+    },
+    {
+      "ko": "쿠폰 코드 입력",
+      "en": "Enter coupon code"
+    },
+    {
+      "ko": "쿠폰 보상 받기",
+      "en": "Claim coupon reward"
+    },
+    {
+      "ko": "쿠폰은 서버 계정에서만 등록할 수 있어요.",
+      "en": "Connect a server account to redeem coupons."
+    },
+    {
+      "ko": "미확인 요청이나 연결 상태를 먼저 동기화해 주세요.",
+      "en": "Sync your connection and any pending request first."
+    },
+    {
+      "ko": "진행 중인 작전을 마친 뒤 쿠폰을 등록해 주세요.",
+      "en": "Finish your current operation before redeeming a coupon."
+    },
+    {
+      "ko": "영문 대소문자는 구분하지 않아요. 보상은 등록 즉시 지급돼요.",
+      "en": "Codes are not case-sensitive. Rewards are granted when redeemed."
+    },
+    {
+      "ko": "중복 지급 방지와 채널별 사용 집계를 위해\n쿠폰·캠페인·사용 시각을 계정에 기록해요.\n같은 계정을 복구하면 수령 기록도 유지돼요.",
+      "en": "We record the code, campaign and redemption time with your account to prevent repeat claims and count channel redemptions. Claims remain when you recover the same account."
+    },
+    {
+      "ko": "쿠폰은 영문과 숫자 4~24자로 입력해 주세요.",
+      "en": "Use 4–24 English letters or digits for the coupon code."
+    },
+    {
+      "ko": "등록되지 않은 쿠폰이에요. 코드를 확인해 주세요.",
+      "en": "Coupon not found. Please check the code."
+    },
+    {
+      "ko": "이미 이 캠페인의 보상을 받았어요. 다른 채널의 쿠폰도 중복 사용할 수 없어요.",
+      "en": "You already claimed this campaign. Codes from its other channels cannot be claimed again."
+    },
+    {
+      "ko": "현재 사용이 중지된 쿠폰이에요.",
+      "en": "This coupon is currently paused."
+    },
+    {
+      "ko": "아직 쿠폰 사용 기간이 시작되지 않았어요.",
+      "en": "This coupon is not available yet."
+    },
+    {
+      "ko": "사용 기간이 지난 쿠폰이에요.",
+      "en": "This coupon has expired."
+    },
+    {
+      "ko": "보유 재료를 사용한 뒤 쿠폰을 다시 등록해 주세요.",
+      "en": "Use some of your materials before redeeming this coupon."
+    },
+    {
+      "ko": "쿠폰 보상 지급 완료 · 골드 ",
+      "en": "Coupon claimed · Gold "
+    },
+    {
+      "ko": "쿠폰 운영자·사유·캠페인·보상 구성을 확인하세요.",
+      "en": "Check the coupon operator, reason, campaign and rewards."
+    },
+    {
+      "ko": "쿠폰 코드와 채널 구성을 확인하세요.",
+      "en": "Check the coupon codes and channels."
+    },
+    {
+      "ko": "등록된 캠페인의 보상과 채널 코드는 변경할 수 없어요.",
+      "en": "An existing campaign cannot change its rewards or channel codes."
+    },
+    {
+      "ko": "다른 캠페인에서 사용 중인 쿠폰 코드예요.",
+      "en": "This coupon code belongs to another campaign."
+    },
+    {
+      "ko": "자력 회수원 리벳",
+      "en": "Rivet the Salvager"
+    },
+    {
+      "ko": "고철을 당겨 모으는 새 대원\n홍보 쿠폰으로 영구 해금",
+      "en": "A new magnetic scrap collector\nUnlock permanently with a promo code"
+    },
+    {
+      "ko": "영상·커뮤니티의 코드를 입력하세요.\n같은 캠페인의 채널 쿠폰은 중복되지 않아요.",
+      "en": "Enter a code from a video or community.\nEach campaign can be claimed only once."
+    },
+    {
+      "ko": "리벳으로 출격 준비",
+      "en": "Get ready with Rivet"
+    },
+    {
+      "ko": "홍보 쿠폰으로 영구 해금",
+      "en": "Unlock with a promo code"
+    },
+    {
+      "ko": "자력 회수",
+      "en": "Magnetic Salvage"
+    },
+    {
+      "ko": "8초마다 주변 고철을 당겨요 · 필살기로 넓게 회수",
+      "en": "Pull nearby scrap every 8s · Use your ultimate for a wider sweep"
+    },
+    {
+      "ko": "회수 반경 +35 · 8초마다 자력 펄스",
+      "en": "Pickup radius +35 · Magnetic pulse every 8s"
+    },
+    {
+      "ko": "자력 대청소",
+      "en": "Magnetic Sweep"
+    },
+    {
+      "ko": "자력 지원",
+      "en": "Magnetic Support"
+    },
+    {
+      "ko": "주변 고철 회수 + 8초 사격 지원",
+      "en": "Collect nearby scrap + 8s of supporting fire"
+    },
+    {
+      "ko": "자력 회수원 리벳이 합류했어요!\n",
+      "en": "Rivet the Salvager has joined!\n"
+    },
+    {
+      "ko": "리벳은 이미 보유 중이에요. 재료 보상을 받았어요.\n",
+      "en": "You already own Rivet. Materials received.\n"
     }
   ]
 }

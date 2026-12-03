@@ -25,6 +25,7 @@ namespace ScrapGuard
                 }
             }
             if(skin>=3)skin=0;
+            if(hero==ScrapGuard.Core.HeroCatalog.Rivet)return GuardianMotion.Frame(hero,skin,1);
             if(hero>=3)
             {
                 if(expansion==null)expansion=Resources.Load<Texture2D>("Art/Guardians-expansion-v1");

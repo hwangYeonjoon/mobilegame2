@@ -3,8 +3,8 @@ namespace ScrapGuard.Core
 {
     public static class HeroIdentity
     {
-        public static readonly string[] Names={"정비 드론 거점","질주 관통","방호 반격","전격 연쇄","빙결 누적"};
-        public static readonly string[] Tips={"멈춰서 드론 사격 · 위험하면 이동","이동으로 충전 · 다음 사격 관통","보호막으로 받아내면 근접 반격","세 번 사격하면 가까운 적에게 연쇄","같은 적을 세 번 맞혀 동결"};
+        public static readonly string[] Names={"정비 드론 거점","질주 관통","방호 반격","전격 연쇄","빙결 누적","자력 회수"};
+        public static readonly string[] Tips={"멈춰서 드론 사격 · 위험하면 이동","이동으로 충전 · 다음 사격 관통","보호막으로 받아내면 근접 반격","세 번 사격하면 가까운 적에게 연쇄","같은 적을 세 번 맞혀 동결","8초마다 주변 고철을 당겨요 · 필살기로 넓게 회수"};
     }
     public sealed partial class Combat
     {
@@ -12,16 +12,27 @@ namespace ScrapGuard.Core
         int identityShots;
         bool railReady;
         public int IdentityUses { get; private set; }
-        public float IdentityCharge { get { return Hero==0?Math.Min(1,identityStill/1.2f):Hero==1?railReady?1:Math.Min(1,(DistanceMoved-identityDistance)/160):Hero==3?identityShots/3f:0; } }
+        public float IdentityCharge { get { return Hero==0?Math.Min(1,identityStill/1.2f):Hero==1?railReady?1:Math.Min(1,(DistanceMoved-identityDistance)/160):Hero==3?identityShots/3f:Hero==HeroCatalog.Rivet?1-Math.Max(0,identityTimer)/8:0; } }
         void UpdateIdentity(float dt)
         {
             identityTimer-=dt;retaliationTimer=Math.Max(0,retaliationTimer-dt);
+            if(Hero==HeroCatalog.Rivet && identityTimer<=0)
+            {
+                identityTimer=8;IdentityUses++;MagneticSweep(180);
+            }
             identityStill=LastMovement.Length>.1f?0:identityStill+dt;
             if(Hero==1 && DistanceMoved-identityDistance>=160)railReady=true;
             if(Hero!=0 || identityStill<1.2f || identityTimer>0)return;
             var target=Nearest(DronePosition);if(target==null)return;
             identityTimer=.85f;IdentityUses++;
             Shoot(DronePosition,(float)Math.Atan2(target.position.y-DronePosition.y,target.position.x-DronePosition.x),true);
+        }
+        void MagneticSweep(float radius)
+        {
+            // Relocate only existing drops. Their XP, healing and robot-part amounts never change.
+            foreach(var pickup in Pickups)
+                if(V2.Distance(pickup.position,Position)<=radius)pickup.position=Position;
+            Effects.Add(new BattleEffect{position=Position,kind=14,radius=radius});
         }
         void IdentityVolley()
         {

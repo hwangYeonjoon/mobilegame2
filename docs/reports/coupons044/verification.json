@@ -1,0 +1,40 @@
+{
+  "version": "0.44.0",
+  "build": 48,
+  "rules": 31,
+  "minimumBuild": 48,
+  "status": "implemented and locally verified; not deployed",
+  "core": {
+    "passed": 139,
+    "total": 139
+  },
+  "server": {
+    "passed": 489
+  },
+  "unity": {
+    "passed": 193,
+    "failed": 0
+  },
+  "runtime": {
+    "screens": 16,
+    "errors": 0,
+    "localClaim": {
+      "youtube": 1,
+      "tiktok": 0,
+      "rivetUnlocked": 1,
+      "gold": 500,
+      "parts": 5
+    }
+  },
+  "replay": {
+    "result": "PASS",
+    "kills": 87,
+    "machines": 0,
+    "hp": 1299.5
+  },
+  "limitations": [
+    "No production activation or Play submission",
+    "No physical Android touch/keyboard validation",
+    "No measured human retention or conversion"
+  ]
+}

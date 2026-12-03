@@ -3,8 +3,8 @@ namespace ScrapGuard.Core
 {
     public static class AppRelease
     {
-        public const int Build=47, MinimumBuild=19;
-        public const string Version="0.43.0", Package="io.github.hwangyeonjoon.scrapguard";
+        public const int Build=48, MinimumBuild=48;
+        public const string Version="0.44.0", Package="io.github.hwangyeonjoon.scrapguard";
         public const string BuildHeader="X-Scrap-Build", RulesHeader="X-Scrap-Rules";
     }
     [Serializable] public class ReleasePolicy

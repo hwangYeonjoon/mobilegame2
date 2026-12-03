@@ -103,7 +103,7 @@ namespace ScrapGuard
             }
             else
             {
-                float diameter = combat.Hero == 2 ? 360 : combat.Hero==3 ? 620 : combat.Hero==4 ? 520 : 490;
+                float diameter = combat.Hero == HeroCatalog.Rivet ? 720 : combat.Hero == 2 ? 360 : combat.Hero==3 ? 620 : combat.Hero==4 ? 520 : 490;
                 for (int i=0;i<(visualBudget.Compact?1:3);i++)
                 {
                     var ring = CombatRing.Create(effectLayer,diameter,color,i==0 ? .018f : .035f);

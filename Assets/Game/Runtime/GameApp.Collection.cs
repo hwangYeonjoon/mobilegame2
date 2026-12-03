@@ -95,6 +95,8 @@ namespace ScrapGuard
                     Ui.Button(row, selected ? "선택 중" : "출격 대원 선택", 124, 148, 180, 49, () => Change(new GameCommand("hero_select") { hero = hero }), selected ? Ui.Raised : Ui.Mint, !selected, 15);
                     if (selected) Ui.Button(row, "레벨업", 316, 148, 158, 49, HeroUpgrade, Ui.Raised, true, 16);
                 }
+                else if(i==HeroCatalog.Rivet)
+                    Ui.Button(row,"홍보 쿠폰으로 영구 해금",124,148,350,49,CouponPanel,Ui.Mint,true,16);
                 else if(HeroCatalog.All[i].RecruitStage>=0)
                 {
                     bool ready=HeroCatalog.CanRecruit(State,i);
@@ -180,7 +182,8 @@ namespace ScrapGuard
         }
         void CurrencyShop()
         {
-            var list=ShopScroll(258,MenuBottom-258,1365,2);
+            Ui.Button(screen,"쿠폰 등록",24,258,492,54,CouponPanel,Ui.Raised,true,19);
+            var list=ShopScroll(328,MenuBottom-328,1365,2);
             var free=Ui.Box(list,0,0,492,146,Ui.Panel).transform;
             CurrencyArt.Draw(free,2,12,24,90);
             Ui.Label(free,"정비 보급 · 골드 "+Growth.RepairGold(State)+" / 부품 "+Growth.RepairParts(State),116,16,355,34,18);

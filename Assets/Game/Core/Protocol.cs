@@ -39,6 +39,7 @@ namespace ScrapGuard.Core
         {
             switch (c.type)
             {
+                case "coupon_redeem": return CommandResult.Fail("쿠폰은 서버 계정에서만 등록할 수 있어요.");
                 case "attendance": return e.Attend();
                 case "missions": return e.ClaimMissions();
                 case "growth_claim": return e.ClaimGrowthPass(c.stage,c.enabled);

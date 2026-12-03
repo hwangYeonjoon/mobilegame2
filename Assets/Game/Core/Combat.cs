@@ -46,7 +46,7 @@ namespace ScrapGuard.Core
     public class BattleEffect { public V2 position, end; public string text; public int kind; public float radius; public bool robot; }
     public sealed partial class Combat
     {
-        public const int RulesVersion = 30;
+        public const int RulesVersion = 31;
         public static readonly string[] UltimateNames = Array.ConvertAll(HeroCatalog.All,h=>h.Ultimate);
         public int Hero { get { return hero; } }
         public float UltimateCharge { get; private set; } = 50;
@@ -125,6 +125,7 @@ namespace ScrapGuard.Core
             PracticeOffset=SurvivalPractice?SurvivalTraining.Offset(state,stage,PressurePractice):0;
             if(SurvivalPractice)InitializeSurvivalPractice(state);
             if(hero==3)Skills[2]=Math.Max(1,Skills[2]);
+            if(hero==HeroCatalog.Rivet)identityTimer=8;
             if(Challenge)
             {
                 if(RobotEnabled){Salvage=40;for(int i=0;i<3;i++)robotParts[i]=RobotSeasonBattle?12:4;}
@@ -405,7 +406,7 @@ namespace ScrapGuard.Core
         }
         void Collect(float dt)
         {
-            float radius = 65 + Skills[7] * 24 + (module == 9 ? 25+moduleGrowth*3 : 0);
+            float radius = 65 + Skills[7] * 24 + (module == 9 ? 25+moduleGrowth*3 : 0) + (hero==HeroCatalog.Rivet?35:0);
             for (int i = Pickups.Count - 1; i >= 0; i--)
             {
                 var p = Pickups[i]; float d = V2.Distance(Position, p.position);
@@ -442,6 +443,17 @@ namespace ScrapGuard.Core
             UltimateOrigin = Position;
             var target = Nearest(Position);
             UltimateDirection = target == null ? V2.Angle(Facing) : (target.position-Position).Normal;
+            if(hero==HeroCatalog.Rivet)
+            {
+                MagneticSweep(360);
+                for(int i=Enemies.Count-1;i>=0;i--)
+                {
+                    var enemy=Enemies[i];if(enemy.hp<=0||V2.Distance(enemy.position,Position)>240+enemy.Radius)continue;
+                    Hit(enemy,Damage*3.5f);
+                    if(enemy.hp<=0)Kill(i);
+                }
+                return true;
+            }
             if(hero==3)
             {
                 foreach(var enemy in Enemies)if(enemy.hp>0 && V2.Distance(Position,enemy.position)<=310)
@@ -469,6 +481,7 @@ namespace ScrapGuard.Core
             if(!CanSupport)return false;
             SupportUsed=true;SupportTime=8;supportShot=0;
             if(Support.hero==0)Heal(MaxHp*.25f,HealingSource.Support);
+            if(Support.hero==HeroCatalog.Rivet)MagneticSweep(240);
             if(Support.hero==2) { Shield=Math.Max(Shield,MaxHp*.4f);ultimateGuard=8;shieldTimer=0; }
             return true;
         }

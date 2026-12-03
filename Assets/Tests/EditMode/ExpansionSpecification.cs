@@ -12,7 +12,7 @@ namespace ScrapGuard.Tests
             s.selectedHero=1;s.gems=777;s.collectionVersion=1;
             for(int i=0;i<30;i++)s.clearedStages.Add(i);s.unlockedStage=29;
             new Economy(s,()=>Now);new Economy(s,()=>Now);
-            Check(s.heroes.Count==5 && s.heroes[1].level==17 && s.selectedHero==1 && s.gems==777,"legacy progress is preserved exactly");
+            Check(s.heroes.Count==HeroCatalog.Count && s.heroes[1].level==17 && s.selectedHero==1 && s.gems==777,"legacy progress is preserved exactly");
             Check(!s.heroes[3].unlocked && !s.heroes[4].unlocked && s.unlockedStage==30,"new slots locked, stage 31 unlocked after old final");
             Check(Workshop.Region(s,5).blueprints==0 && Workshop.Region(s,6).blueprints==0,"no retroactive new-region materials");
             s.heroes.Add(new HeroProgress{id=3});bool rejected=false;try{HeroCatalog.Normalize(s);}catch(ArgumentException){rejected=true;}

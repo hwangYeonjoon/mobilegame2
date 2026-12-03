@@ -242,7 +242,8 @@ namespace ScrapGuard
             Ui.Button(card, "소리 · 음악 · 진동", 24, 134, 444, 53, AudioOptions, Ui.Raised);
             Ui.Button(card,"Play 상점 · 구매 복원",24,202,444,53,ConnectPlayBilling,Ui.Raised,true,17);
             Ui.Button(card, "계정 · 서버 연결", 24, 270, 444, 53, AccountPanel, Ui.Raised);
-            Ui.Button(card, "테스트 도구", 24, 337, 444, 53, DemoTools, Ui.Raised, !Online && (Debug.isDebugBuild || Application.isEditor));
+            Ui.Button(card, "쿠폰 등록", 24, 337, 216, 53, CouponPanel, Ui.Raised, true, 18);
+            Ui.Button(card, "테스트 도구", 252, 337, 216, 53, DemoTools, Ui.Raised, !Online && (Debug.isDebugBuild || Application.isEditor), 18);
             Ui.Label(card, "이동: 화면 드래그 또는 WASD / 방향키\n공격은 자동 · 레벨업하면 스킬 선택\n일시정지: 전투 상단 버튼 또는 ESC", 24, 407, 444, 98, 16, Ui.Muted);
             Ui.Button(card,"전투 화면 · 효과 설정",24,526,444,48,BattleDisplayOptions,Ui.Raised,true,17);
             Ui.Button(card,"앱 "+AppRelease.Version+" · 업데이트 확인",24,596,444,48,()=>StartCoroutine(CheckAppUpdate(true)),Ui.Raised,true,17);

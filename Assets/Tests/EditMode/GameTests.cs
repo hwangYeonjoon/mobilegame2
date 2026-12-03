@@ -313,7 +313,7 @@ namespace ScrapGuard.Tests
             {
                 var old=GameState.New();old.heroes.RemoveRange(3,2);old.heroes[1].unlocked=true;old.heroes[1].level=9;old.selectedHero=1;old.clearedStages.Add(11);old.gems=321;
                 File.WriteAllText(path,JsonUtility.ToJson(old));var store=new ProfileStore(path);
-                Assert.That(store.ReadOnly,Is.False);Assert.That(store.State.heroes.Count,Is.EqualTo(5));Assert.That(store.State.heroes[1].level,Is.EqualTo(9));
+                Assert.That(store.ReadOnly,Is.False);Assert.That(store.State.heroes.Count,Is.EqualTo(HeroCatalog.Count));Assert.That(store.State.heroes[1].level,Is.EqualTo(9));
                 Assert.That(store.Change(e=>e.RecruitHero(3)).Success,Is.True);
                 Assert.That(store.Change(e=>e.SelectHero(3)).Success,Is.True);
                 var restored=new ProfileStore(path);Assert.That(restored.State.selectedHero,Is.EqualTo(3));Assert.That(restored.State.gems,Is.EqualTo(321));Assert.That(restored.State.heroes[4].unlocked,Is.False);
