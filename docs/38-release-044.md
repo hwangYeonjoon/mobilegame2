@@ -1,5 +1,23 @@
 # 0.44.0 리벳·쿠폰 프로덕션 제출 기록
 
+## 2026-12-03 13:41 KST 공개·운영 전환 완료
+
+Google 승인 후 **0.44.0(48)을 13:38 KST에 게시**했다. 출시 세부정보에서 **Google Play에 제공됨**, 사용자 100%, 기존 7개국 중 7개국 제공을 확인했다. 기기별 스토어 반영에는 시간이 걸릴 수 있다.
+
+`Tools/promote_release044.py prepare`로 실제 Compose 설정을 검사하고 검토 DB로 향하는 분기를 제거한 뒤, Play 제공 확인 후 `promote --play-public-confirmed`를 실행했다. 직전 운영 백업 `live-before044-20261203T044048Z.db`와 키링을 검증했고, **기존 운영 데이터 볼륨을 그대로 유지**하며 API 이미지와 릴리스 설정만 0.44.0/48/규칙 31로 전환했다. 실제 환경에서 검사에 통과한 뒤 쿠폰을 중지 상태로 등록하고 활성화했다.
+
+- `SGYT`/youtube, `SGTT`/tiktok: 동일 `social-welcome-v1`, 리벳(hero 5) 영구 해금 + 골드 500 + 공용 부품 5, 서버 계정당 1회.
+- 최소/최신 빌드 48, `playAvailable=true`. 이전 앱은 업데이트가 필요하다.
+- 검토 라우팅 제거, 검토 컨테이너 중지. 검토 사본을 운영 데이터로 복사하지 않았다.
+- API/DB 정상, commerce=production, newSales=true, ads=production, RTDN=true, 유지보수 해제, 환불 복구 pending=0/needsAttention=false.
+- 서버 전환 원본 결과: `/opt/scrapguard-review044/promotion/completed.json`. 운영 사전 백업·설정은 같은 호스트에 제한 권한으로 보관한다.
+- Play 앱 액세스 안내를 운영 전환 상태에 맞게 저장했다. 기존 복구 코드는 유지하고, 빌드 48이 운영 서버를 사용한다는 설명과 쿠폰 수령 방법을 갱신했다.
+- 실물 Android의 Play 설치·터치·실결제·실광고를 새로 검증한 것은 아니다.
+
+같은 날 YouTube Shorts와 TikTok에 채널별 쿠폰을 넣은 19초 영상을 공개했다. [게시 링크·쿠폰·제작 기록](../Store/Promotions/coupons-20261203/README.md).
+
+아래 내용은 심사 제출 당시의 기록이다.
+
 ## 2026-12-03 12:43 KST 상태
 
 **0.44.0 (48) - Rivet & social coupons**를 Play Console 프로덕션의 기존 7개국, 100% 출시로 저장하고 심사에 제출했다. 게시 개요의 **검토 중인 변경사항**에 해당 버전과 전체 출시가 표시된다. 12:41 제출 확인 시 Google 빠른 검사가 진행 중이었으나, 12:43에는 진행률·대기 표시가 사라지고 **변경사항을 검토 중입니다** 안내를 확인했다. **아직 승인·공개된 상태가 아니다.**
@@ -37,7 +55,7 @@ Lightsail 기존 호스트의 `/opt/scrapguard/release044`에서 이미지 `scra
 
 호스트의 `live-env.json`, `live-container.json`, `stage.env`에는 비밀정보가 있으므로 출력·Git 업로드하지 않는다. 원래 Caddy 설정과 검토 준비/검증 기록도 `/opt/scrapguard-review044`에 보관되어 있다.
 
-## 승인 후 운영 전환 절차 — 아직 실행하지 않음
+## 승인 후 운영 전환 절차 — 위 공개 기록의 전환에서 실행
 
 **검토 DB를 운영으로 승격하면 안 된다.** 스냅샷 이후 이용자의 진행·구매가 누락된다. 새 서버는 반드시 전환 시점의 기존 운영 `game_data` 볼륨과 키링을 사용해야 한다.
 

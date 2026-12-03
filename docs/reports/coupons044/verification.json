@@ -3,7 +3,7 @@
   "build": 48,
   "rules": 31,
   "minimumBuild": 48,
-  "status": "Play production review submitted; isolated review backend verified; not publicly released",
+  "status": "Play production publicly released; production backend promoted; social coupons active",
   "core": {
     "passed": 139,
     "total": 139
@@ -33,18 +33,26 @@
     "hp": 1299.5
   },
   "release": {
-    "checkedAt": "2026-12-03T12:43:00+09:00",
+    "checkedAt": "2026-12-03T13:41:00+09:00",
     "playReviewSubmitted": true,
-    "playQuickChecks": "pending indicator cleared; changes under review",
+    "playQuickChecks": "completed; approved",
     "managedPublishing": true,
-    "publicRelease": false,
-    "productionBackendPromoted": false,
-    "productionCouponsActive": false,
-    "reviewHttpsVerification": "PASS"
+    "publicRelease": true,
+    "productionBackendPromoted": true,
+    "productionCouponsActive": true,
+    "reviewHttpsVerification": "PASS",
+    "publicAt": "2026-12-03T13:38:00+09:00",
+    "productionHealth": "PASS",
+    "reviewStopped": true,
+    "liveDatabasePreserved": true
   },
   "limitations": [
-    "Google approval, public release and production backend/coupon activation pending",
     "No physical Android touch/keyboard validation",
     "No measured human retention or conversion"
-  ]
+  ],
+  "promotion": {
+    "youtube": "https://youtube.com/shorts/vh_G_baXNOs",
+    "tiktok": "https://www.tiktok.com/@mr7rp6/video/7714935455866785044",
+    "status": "Both published; channel coupons and campaign one-claim rule included"
+  }
 }

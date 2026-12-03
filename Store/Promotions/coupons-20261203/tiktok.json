@@ -1,0 +1,26 @@
+{
+  "channel": "tiktok",
+  "code": "SGTT",
+  "title": "쿠폰으로 새 대원 리벳 합류! 🤖 | 고철 수호대",
+  "description": "새 대원 자력 회수원 리벳이 합류했습니다! 🤖\n쿠폰 코드: SGTT\n보상: 리벳 영구 해금 + 골드 500 + 공용 부품 5\n\n고철 수호대를 0.44.0 이상으로 업데이트한 뒤, 서버 계정 연결 → 설정 → 쿠폰 등록에서 입력하세요.\n서버 계정당 같은 이벤트 보상은 1회만 받을 수 있으며 다른 채널 쿠폰과 중복 수령할 수 없습니다.\n업데이트가 아직 표시되지 않으면 Play 스토어 반영 후 이용해 주세요.\n\nAndroid 설치: Google Play에서 고철 수호대를 검색하거나 아래 주소를 이용해 주세요.\nhttps://play.google.com/store/apps/details?id=io.github.hwangyeonjoon.scrapguard&utm_source=tiktok&utm_medium=organic_video&utm_campaign=rivet_coupon_20261203&referrer=utm_source%3Dtiktok%26utm_medium%3Dorganic_video%26utm_campaign%3Drivet_coupon_20261203\n\n직접 개발한 게임의 업데이트 소개입니다. 영상은 0.44 리벳·쿠폰 개발 화면(정지 화면)과 0.41 Android 에뮬레이터 로봇 탑승 플레이를 편집했습니다.\n음악: Overdrive — Alexander Ehlers (tricksntraps), CC0 1.0.\n#고철수호대 #리벳 #쿠폰 #로봇게임 #인디게임",
+  "file": "rivet-coupon-tiktok.mp4",
+  "duration": 19,
+  "play_url": "https://play.google.com/store/apps/details?id=io.github.hwangyeonjoon.scrapguard&utm_source=tiktok&utm_medium=organic_video&utm_campaign=rivet_coupon_20261203&referrer=utm_source%3Dtiktok%26utm_medium%3Dorganic_video%26utm_campaign%3Drivet_coupon_20261203",
+  "sha256": "c7f990f1b0535b37be133cbbb5ef0780ab1edde26052d56fdf7df8aaadd3091d",
+  "publication_status": "published",
+  "source_screens": [
+    "en-12-rivet-pulse.png",
+    "ko-04-received.png"
+  ],
+  "source_video": "Store/Promotions/acquisition-20261126/short-transform.mp4",
+  "account_handle": "@mr7rp6",
+  "account_name": "비스타",
+  "content_disclosure": "Own brand",
+  "public_url": "https://www.tiktok.com/@mr7rp6/video/7714935455866785044",
+  "video_id": "7714935455866785044",
+  "published_at": "2026-12-03T13:49:00+09:00",
+  "visibility": "Everyone",
+  "music_copyright_check": "No issues found",
+  "content_check_lite": "In progress when published using Continue; completion not verified",
+  "verification": "Studio published list and public video playback with full coupon caption verified"
+}
