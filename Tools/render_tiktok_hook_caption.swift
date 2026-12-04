@@ -1,6 +1,7 @@
 import AppKit
 
-guard CommandLine.arguments.count == 4 else { fatalError("output, headline, mode required") }
+guard (4...5).contains(CommandLine.arguments.count) else { fatalError("output, headline, mode, optional language required") }
+let english = CommandLine.arguments.count == 5 && CommandLine.arguments[4] == "en"
 let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 720, pixelsHigh: 1280,
     bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
     colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
@@ -25,25 +26,27 @@ func text(_ value: String, _ top: CGFloat, _ size: CGFloat, _ color: NSColor, _ 
 dark.setFill()
 NSRect(x: 0, y: 1030, width: 720, height: 250).fill()
 NSRect(x: 0, y: 0, width: 720, height: 250).fill()
-text("고철 수호대", 122, 27, mint)
+text(english ? "SCRAP GUARD" : "고철 수호대", 122, 27, mint)
 text(CommandLine.arguments[2], 170, 40, .white)
-text(CommandLine.arguments[3] == "end" ? "쿠폰 안내 · 0.44.0 이상" : "실제 Android 플레이 편집 · 0.41",
+text(CommandLine.arguments[3] == "end"
+     ? (english ? "Coupon reward · v0.44.0+" : "쿠폰 안내 · 0.44.0 이상")
+     : (english ? "Korean UI · Android gameplay v0.41" : "실제 Android 플레이 편집 · 0.41"),
      223, 20, NSColor(white: 0.7, alpha: 1), false)
 if CommandLine.arguments[3] == "end" {
     dark.setFill()
     NSRect(x: 0, y: 0, width: 720, height: 1030).fill()
     box(22, 290, 620, 655, dark)
-    text("새 대원 리벳과 출격", 322, 37, .white)
-    text("쿠폰 코드", 409, 28, gold)
+    text(english ? "Unlock Rivet for free" : "새 대원 리벳과 출격", 322, 37, .white)
+    text(english ? "COUPON CODE" : "쿠폰 코드", 409, 28, gold)
     text("SGTT", 452, 94, mint)
-    text("리벳 영구 해금 + 골드 500 + 부품 5", 593, 28, .white)
-    text("설정 → 쿠폰 등록 → SGTT", 654, 30, .white)
-    text("Google Play에서 ‘고철 수호대’ 검색", 748, 26, gold)
-    text("0.44.0 이상 · 서버 계정 연결 후 사용", 818, 22, .white, false)
-    text("계정당 1회 · 다른 채널 쿠폰과 중복 불가", 857, 22, .white, false)
+    text(english ? "Rivet forever + 500 gold + 5 parts" : "리벳 영구 해금 + 골드 500 + 부품 5", 593, 28, .white)
+    text(english ? "Settings → Redeem coupon" : "설정 → 쿠폰 등록 → SGTT", 654, 30, .white)
+    text(english ? "Search ‘Scrap Guard’ on Google Play" : "Google Play에서 ‘고철 수호대’ 검색", 748, 26, gold)
+    text(english ? "v0.44+ · Connect your server account" : "0.44.0 이상 · 서버 계정 연결 후 사용", 818, 22, .white, false)
+    text(english ? "Once per server account across all codes" : "계정당 1회 · 다른 채널 쿠폰과 중복 불가", 857, 22, .white, false)
 } else {
     box(24, 900, 606, 94, dark)
-    text("쿠폰 SGTT · 리벳 영구 해금", 925, 31, mint)
+    text(english ? "Code SGTT · Unlock Rivet" : "쿠폰 SGTT · 리벳 영구 해금", 925, 31, mint)
 }
 NSGraphicsContext.restoreGraphicsState()
 try bitmap.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: CommandLine.arguments[1]))

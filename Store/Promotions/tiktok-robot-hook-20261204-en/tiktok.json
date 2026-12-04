@@ -1,0 +1,66 @@
+{
+  "channel": "tiktok",
+  "account": "mr7rp6",
+  "language": "en",
+  "title": "From scrap to a robot you can pilot",
+  "description": "Break enemies. Collect parts. Build a robot you can pilot. 🤖\n🎁 Code SGTT: permanently unlock Rivet + 500 gold + 5 common parts.\nFind Scrap Guard on Google Play!\n\nUpdate to v0.44.0+, connect your server account, then open Settings → Redeem coupon and enter SGTT. One reward per server account for this event; codes from other channels cannot be combined.\nEnglish is available in Settings → Language.\n\nI'm the developer of Scrap Guard. This 15-second promo uses real Android emulator gameplay from v0.41 with Korean UI and English captions. Clips skip time; the current UI may differ.\nMusic: Overdrive by Alexander Ehlers (tricksntraps), CC0 1.0.\n#ScrapGuard #RobotGame #IndieGame #AndroidGaming #MobileGaming",
+  "file": "scrap-to-robot-tiktok-en.mp4",
+  "duration": 15,
+  "code": "SGTT",
+  "play_url": "https://play.google.com/store/apps/details?id=io.github.hwangyeonjoon.scrapguard&utm_source=tiktok&utm_medium=organic_video&utm_campaign=scrap_to_robot_20261204_en&referrer=utm_source%3Dtiktok%26utm_medium%3Dorganic_video%26utm_campaign%3Dscrap_to_robot_20261204_en",
+  "publication_status": "published",
+  "public_url": "https://www.tiktok.com/@mr7rp6/video/7715253523625069825",
+  "video_id": "7715253523625069825",
+  "submitted_at": "2026-12-04T10:25:00+09:00",
+  "published_at": "2026-12-04T10:25:00+09:00",
+  "timezone": "Asia/Seoul",
+  "visibility": "Everyone",
+  "moderation_status": "Initial review indicator cleared; Everyone visible in Studio after refresh",
+  "public_playback_verified": true,
+  "public_description_verified": true,
+  "paid_promotion_spend": 0,
+  "publication_checks": {
+    "music_copyright": "no issues found",
+    "content_check_lite": "no issues found",
+    "brand_disclosure": "own brand",
+    "requested_visibility": "everyone"
+  },
+  "sha256": "fc77030f8dd3baba13792222d37f5572425d320643ea25c23922f36b08601041",
+  "source": "Store/Promotions/robot-codex-041/gameplay-portrait.mp4",
+  "source_sha256": "475a9a20d6f4371e8893bde1a2229adb9466d578a971bf100d41759775705d92",
+  "cuts": [
+    {
+      "start": 0.75,
+      "duration": 2,
+      "headline": "You can build this robot",
+      "mode": "play"
+    },
+    {
+      "start": 9,
+      "duration": 3,
+      "headline": "Break enemies. Collect parts.",
+      "mode": "play"
+    },
+    {
+      "start": 13,
+      "duration": 3,
+      "headline": "Assemble it mid-battle",
+      "mode": "play"
+    },
+    {
+      "start": 16,
+      "duration": 4,
+      "headline": "Now you're the pilot",
+      "mode": "play"
+    },
+    {
+      "start": 0,
+      "duration": 3,
+      "headline": "From scrap to your robot",
+      "mode": "end"
+    }
+  ],
+  "source_version": "0.41.0",
+  "coupon_minimum_version": "0.44.0",
+  "disclosures": "own-brand promotion; existing real emulator gameplay; edited music; no speed changes"
+}
