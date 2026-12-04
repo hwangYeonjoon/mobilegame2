@@ -1,0 +1,63 @@
+{
+  "channel": "tiktok",
+  "account": "mr7rp6",
+  "title": "고철이 내 로봇이 되는 순간",
+  "description": "적을 부숴 모은 부품이, 내가 타는 로봇이 된다 🤖\n🎁 쿠폰 SGTT → 리벳 영구 해금 + 골드 500 + 공용 부품 5\nGoogle Play에서 「고철 수호대」 검색!\n\n0.44.0 이상으로 설치·업데이트 후 서버 계정 연결 → 설정 → 쿠폰 등록 → SGTT 입력. 서버 계정당 이벤트 1회이며 다른 채널 쿠폰과 중복 수령할 수 없습니다.\n\n직접 개발한 게임의 홍보 영상입니다. 기존 0.41 Android 에뮬레이터 실제 플레이를 15초로 컷 편집했습니다. 장면 사이에 시간 생략이 있으며 현재 버전의 UI와 다를 수 있습니다.\n음악: Overdrive — Alexander Ehlers (tricksntraps), CC0 1.0.\n#고철수호대 #로봇게임 #모바일게임 #인디게임 #게임추천",
+  "file": "scrap-to-robot-tiktok.mp4",
+  "duration": 15,
+  "code": "SGTT",
+  "play_url": "https://play.google.com/store/apps/details?id=io.github.hwangyeonjoon.scrapguard&utm_source=tiktok&utm_medium=organic_video&utm_campaign=scrap_to_robot_20261204&referrer=utm_source%3Dtiktok%26utm_medium%3Dorganic_video%26utm_campaign%3Dscrap_to_robot_20261204",
+  "publication_status": "published",
+  "sha256": "0cce372f9529e8d1eedbf76f85845fd51338c07551a9ef2152057558d27efc05",
+  "source": "Store/Promotions/robot-codex-041/gameplay-portrait.mp4",
+  "source_sha256": "475a9a20d6f4371e8893bde1a2229adb9466d578a971bf100d41759775705d92",
+  "cuts": [
+    {
+      "start": 0.75,
+      "duration": 2,
+      "headline": "이 로봇, 직접 만듭니다",
+      "mode": "play"
+    },
+    {
+      "start": 9,
+      "duration": 3,
+      "headline": "적을 부수고 부품을 모아",
+      "mode": "play"
+    },
+    {
+      "start": 13,
+      "duration": 3,
+      "headline": "전투 중 로봇을 조립하면",
+      "mode": "play"
+    },
+    {
+      "start": 16,
+      "duration": 4,
+      "headline": "이제 내가 탑승할 차례",
+      "mode": "play"
+    },
+    {
+      "start": 0,
+      "duration": 3,
+      "headline": "고철이 내 로봇이 된다",
+      "mode": "end"
+    }
+  ],
+  "source_version": "0.41.0",
+  "coupon_minimum_version": "0.44.0",
+  "disclosures": "own-brand promotion; existing real emulator gameplay; edited music; no speed changes",
+  "public_url": "https://www.tiktok.com/@mr7rp6/video/7715245787315277057",
+  "video_id": "7715245787315277057",
+  "submitted_date": "2026-12-04",
+  "timezone": "Asia/Seoul",
+  "requested_visibility": "Everyone",
+  "moderation_status": "Initial review indicator cleared; Everyone visible in Studio after refresh",
+  "own_brand_disclosure": true,
+  "music_check": "No issues found",
+  "content_check_lite": "No issues found",
+  "paid_promotion_spend": 0,
+  "published_at": "2026-12-04T09:56:00+09:00",
+  "visibility": "Everyone",
+  "public_playback_verified": true,
+  "public_description_verified": true
+}
