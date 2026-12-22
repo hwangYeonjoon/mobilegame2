@@ -1,0 +1,16 @@
+{
+  "observedDate": "2026-12-22",
+  "source": "/opt/scrapguard-review045/verification.json; observed in AWS browser SSH",
+  "result": "PASS",
+  "build": 49,
+  "transport": "public HTTPS",
+  "environment": "isolated review snapshot",
+  "snowflowerUnlocked": true,
+  "goldGranted": 500,
+  "partsGranted": 5,
+  "receiptPersisted": true,
+  "requestRetryIdempotent": true,
+  "individualAndClaimAllDuplicateBlocked": true,
+  "legacyRules": 31,
+  "productionAccountCreated": false
+}

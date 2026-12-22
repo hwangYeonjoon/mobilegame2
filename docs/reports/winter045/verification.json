@@ -31,6 +31,13 @@
   "limitations": [
     "No connected Android device; low-end performance and physical audio/touch not validated."
   ],
-  "playSubmission": "pending",
-  "reviewServer": "pending"
+  "playSubmission": "submitted 2026-12-22 18:48 KST; Google quick checks running before review",
+  "playReleaseId": 7,
+  "managedPublishing": true,
+  "publicRelease": "0.44.0 (48), rules 31; 0.45.0 not yet public",
+  "reviewServer": "ready; isolated snapshot, build 49/rules 32, public HTTPS mailbox verification passed",
+  "playWarnings": [
+    "Java deobfuscation file not uploaded",
+    "Native debug symbols not uploaded"
+  ]
 }

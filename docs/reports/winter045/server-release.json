@@ -1,0 +1,28 @@
+{
+  "observedDate": "2026-12-22",
+  "endpoint": "https://api.scrapguard.win/v1/release",
+  "public": {
+    "schema": 1,
+    "latestBuild": 48,
+    "minimumBuild": 48,
+    "combatRules": 31,
+    "latestVersion": "0.44.0",
+    "packageName": "io.github.hwangyeonjoon.scrapguard",
+    "notes": "Rivet and social coupons are now available.",
+    "playAvailable": true
+  },
+  "reviewHeaders": {
+    "X-Scrap-Build": "49",
+    "X-Scrap-Rules": "32"
+  },
+  "review": {
+    "schema": 1,
+    "latestBuild": 49,
+    "minimumBuild": 49,
+    "combatRules": 32,
+    "latestVersion": "0.45.0",
+    "packageName": "io.github.hwangyeonjoon.scrapguard",
+    "notes": "Christmas mailbox and Snowflower Guardian: build 49 review validation.",
+    "playAvailable": false
+  }
+}
