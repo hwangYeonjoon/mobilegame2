@@ -9,6 +9,7 @@ Only build-49/rules-32 requests are routed here. Keep Play managed publishing ON
 until the production database and backend have been switched together.
 """
 import json
+import argparse
 import os
 from pathlib import Path
 import shutil
@@ -22,6 +23,58 @@ CADDY = 'scrapguard-beta-caddy-1'
 STAGE = 'scrapguard-review045'
 IMAGE = 'scrapguard-api:0.45.0'
 WORK = Path('/opt/scrapguard-review045')
+
+ROUTE = ('\t@review045 {\n\t\tpath /v1/*\n\t\theader X-Scrap-Build 49\n'
+         '\t\theader X-Scrap-Rules 32\n\t}\n\thandle @review045 {\n'
+         '\t\treverse_proxy scrapguard-review045:8080\n\t}\n')
+
+def route_review(caddy_path, original):
+    marker = '\thandle {\n\t\treverse_proxy api:8080 {'
+    assert original.count(marker) == 1 and '@review045' not in original
+    try:
+        caddy_path.write_text(original.replace(marker, ROUTE+marker))
+        run('docker', 'exec', CADDY, 'caddy', 'validate', '--config', '/etc/caddy/Caddyfile')
+        # This deployment disables Caddy's admin API, so reload is unavailable.
+        run('docker', 'restart', CADDY)
+        for attempt in range(20):
+            try:
+                old = get('https://api.scrapguard.win/v1/release')
+                new = get('https://api.scrapguard.win/v1/release', {'X-Scrap-Build':'49','X-Scrap-Rules':'32'})
+                assert old['combatRules'] == 31 and new['combatRules'] == 32 and new['minimumBuild'] == 49
+                return
+            except Exception:
+                if attempt == 19:
+                    raise
+                time.sleep(1)
+    except Exception:
+        caddy_path.write_text(original)
+        run('docker', 'restart', CADDY)
+        raise
+
+def resume_routing():
+    assert os.geteuid() == 0 and WORK.is_dir() and not (WORK/'ready.json').exists()
+    live, stage, caddy = inspect(API), inspect(STAGE), inspect(CADDY)
+    assert live['State']['Running'] and stage['State']['Running'] and caddy['State']['Running']
+    assert live['Config']['Image'] == 'scrapguard-api:0.44.0' and stage['Config']['Image'] == IMAGE
+    stage_env = dict(x.split('=', 1) for x in stage['Config']['Env'])
+    assert all(stage_env.get(k) == v for k,v in {'CLIENT_LATEST_BUILD':'49','CLIENT_MIN_BUILD':'49',
+        'COMMERCE_MODE':'disabled','ADS_MODE':'disabled','RTDN_ENABLED':'false','REGISTRATION_ENABLED':'false'}.items())
+    stage_data = Path(next(m['Source'] for m in stage['Mounts'] if m['Destination'] == '/data'))
+    live_data = Path(next(m['Source'] for m in live['Mounts'] if m['Destination'] == '/data'))
+    assert stage_data == WORK/'data' and stage_data.resolve() != live_data.resolve()
+    assert get('http://172.31.248.4:8080/health/ready')['status'] == 'ready'
+    assert get('http://172.31.248.4:8080/v1/release')['combatRules'] == 32
+    assert get('https://api.scrapguard.win/v1/release')['combatRules'] == 31
+    caddy_path = Path(next(m['Source'] for m in caddy['Mounts'] if m['Destination'] == '/etc/caddy/Caddyfile'))
+    original = (WORK/'Caddyfile.before').read_text()
+    assert caddy_path.read_text() == original, 'Review current routing before retrying'
+    backups = Path(next(m['Source'] for m in live['Mounts'] if m['Destination'] == '/backups'))
+    candidates = list(backups.glob('pre045-*.db'))
+    assert len(candidates) == 1 and Path(str(candidates[0])+'.keys').is_dir()
+    run('docker', 'exec', API, 'dotnet', 'ScrapGuard.Server.dll', '--verify-backup', '/backups/'+candidates[0].name)
+    route_review(caddy_path, original)
+    private(WORK/'ready.json', json.dumps({'backup':str(candidates[0]),'build':49,'productionRules':31,'reviewRules':32}))
+    print('REVIEW045_READY: legacy production unchanged; review snapshot active. Keep managed publishing enabled.')
 
 def run(*args, capture=False):
     return subprocess.run(args, check=True, text=True,
@@ -100,30 +153,12 @@ def main():
             if attempt == 29:
                 raise
             time.sleep(1)
-    route = ('\t@review045 {\n\t\tpath /v1/*\n\t\theader X-Scrap-Build 49\n'
-             '\t\theader X-Scrap-Rules 32\n\t}\n\thandle @review045 {\n'
-             '\t\treverse_proxy scrapguard-review045:8080\n\t}\n')
-    # Write in place because the running Caddy container bind-mounts this inode.
-    try:
-        caddy_path.write_text(original.replace(marker, route+marker))
-        run('docker', 'exec', CADDY, 'caddy', 'validate', '--config', '/etc/caddy/Caddyfile')
-        run('docker', 'exec', CADDY, 'caddy', 'reload', '--config', '/etc/caddy/Caddyfile')
-        for attempt in range(20):
-            try:
-                old = get('https://api.scrapguard.win/v1/release')
-                new = get('https://api.scrapguard.win/v1/release', {'X-Scrap-Build':'49','X-Scrap-Rules':'32'})
-                assert old['combatRules'] == 31 and new['combatRules'] == 32 and new['minimumBuild'] == 49
-                break
-            except Exception:
-                if attempt == 19:
-                    raise
-                time.sleep(1)
-    except Exception:
-        caddy_path.write_text(original)
-        run('docker', 'exec', CADDY, 'caddy', 'reload', '--config', '/etc/caddy/Caddyfile')
-        raise
+    route_review(caddy_path, original)
     private(WORK/'ready.json', json.dumps({'backup':str(backup),'build':49,'productionRules':31,'reviewRules':32}))
     print('REVIEW045_READY: legacy production unchanged; review snapshot active. Keep managed publishing enabled.')
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--resume-routing', action='store_true')
+    args = parser.parse_args()
+    resume_routing() if args.resume_routing else main()
