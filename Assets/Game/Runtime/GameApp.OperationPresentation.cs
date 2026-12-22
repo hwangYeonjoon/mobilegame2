@@ -20,7 +20,7 @@ namespace ScrapGuard
                 Ui.Label(operationNodes[i],(i+1).ToString(),-16,-58,32,28,20,Ui.Mint,TextAnchor.MiddleCenter);
             }
             materialSoundAt=shotSoundAt=lastAudioShot=0;lastIdentityUses=0;
-            for(int i=0;i<12;i++)CombatSoundBank.Get(i);
+            for(int i=0;i<14;i++)CombatSoundBank.Get(i);
         }
         void RenderOperationPresentation()
         {

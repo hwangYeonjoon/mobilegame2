@@ -51,6 +51,7 @@ namespace ScrapGuard
     public sealed class CombatRing : MaskableGraphic
     {
         public float Thickness = .065f;
+        public int Spokes;
         protected override void OnPopulateMesh(VertexHelper helper)
         {
             helper.Clear(); var rect = rectTransform.rect; Vector2 center = rect.center;
@@ -61,6 +62,13 @@ namespace ScrapGuard
                 helper.AddVert(center+dir*radius,color,Vector2.zero);
                 helper.AddVert(center+dir*radius*(1-Thickness),color,Vector2.zero);
                 if(i==0)continue; int n=i*2; helper.AddTriangle(n-2,n,n-1);helper.AddTriangle(n-1,n,n+1);
+            }
+            for(int i=0;i<Spokes;i++)
+            {
+                float a=i*Mathf.PI*2/Spokes;var dir=new Vector2(Mathf.Cos(a),Mathf.Sin(a));var side=new Vector2(-dir.y,dir.x)*1.4f;
+                int n=helper.currentVertCount;helper.AddVert(center+dir*radius*.55f-side,color,Vector2.zero);helper.AddVert(center+dir*radius*.55f+side,color,Vector2.zero);
+                helper.AddVert(center+dir*radius*.94f+side,color,Vector2.zero);helper.AddVert(center+dir*radius*.94f-side,color,Vector2.zero);
+                helper.AddTriangle(n,n+1,n+2);helper.AddTriangle(n,n+2,n+3);
             }
         }
         public static RectTransform Create(Transform parent,float diameter,Color color,float thickness=.065f)

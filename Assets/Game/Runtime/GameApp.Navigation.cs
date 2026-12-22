@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using ScrapGuard.Core;
 using UnityEngine;
 namespace ScrapGuard
@@ -43,13 +44,33 @@ namespace ScrapGuard
             float y=Math.Max(116,steps.Count*116);
             Ui.Button(list,"무료 보급 · 집중 강화 · 연습",0,y,492,57,GrowthPanel,Ui.Raised,true,18);
         }
+        bool expandedActivities;
         void ActivitiesHome()
         {
-            Ui.Label(screen,"보상 받기, 새로운 도전, 내 로봇 자랑을 여기서 해요.",24,176,492,42,17,Ui.Muted);
-            string[] labels={"출석 보상"+(Store.Economy.CanAttend?" · 받을 수 있어요":" · 오늘 수령 완료"),"오늘의 임무 · 전투 "+Math.Min(3,State.dailyRuns)+"/3","주간 로봇 도전 · 폭풍 구조대","내 전시실 · 조립 기록","길드 · 지원 대원","성장 · 수집 목표","게임 안내"};
-            Action[] actions={Attendance,Missions,()=>Show("weekly"),()=>Show("showcase"),OpenGuild,ProgressGoals,GuidePanel};
-            var list=Ui.Scroll(screen,24,234,492,MenuBottom-234,labels.Length*84);
-            for(int i=0;i<labels.Length;i++)Ui.Button(list,labels[i],0,i*84,492,72,actions[i],Ui.Panel,true,21);
+            bool advanced=expandedActivities||Endgame.Unlocked(State);
+            Ui.Label(screen,FirstAssemblyJourney?"첫 목표는 로봇 조립 · 다른 활동은 천천히 살펴보세요.":"보상 받기, 새로운 도전, 내 로봇 자랑을 여기서 해요.",24,176,492,42,17,Ui.Muted);
+            var labels=new List<string>{"출석 보상"+(Store.Economy.CanAttend?" · 받을 수 있어요":" · 오늘 수령 완료"),"오늘의 임무 · 전투 "+Math.Min(3,State.dailyRuns)+"/3","게임 안내"};
+            var actions=new List<Action>{Attendance,Missions,GuidePanel};
+            labels.InsertRange(0,new[]{"공지 · 크리스마스 업데이트","우편함"+(PendingMailCount>0?" · 선물 "+PendingMailCount:" · 선물과 수령 기록")});
+            actions.InsertRange(0,new Action[]{NoticePanel,OpenMailbox});
+            if(FirstAssemblyJourney)
+            {
+                labels.AddRange(new[]{"상점","로봇 도감"});
+                actions.AddRange(new Action[]{()=>Show("shop"),()=>Show("robots")});
+            }
+            if(!FirstAssemblyJourney||advanced){labels.Add("내 전시실 · 조립 기록");actions.Add(()=>Show("showcase"));}
+            if(advanced)
+            {
+                labels.AddRange(new[]{"주간 로봇 도전 · 폭풍 구조대","길드 · 지원 대원","성장 · 수집 목표"});
+                actions.AddRange(new Action[]{()=>Show("weekly"),OpenGuild,ProgressGoals});
+            }
+            if(!Endgame.Unlocked(State))
+            {
+                labels.Add(expandedActivities?"추가 활동 접기":"추가 활동 펼치기");
+                actions.Add(()=>{expandedActivities=!expandedActivities;Show("more");});
+            }
+            var list=Ui.Scroll(screen,24,234,492,MenuBottom-234,labels.Count*84);
+            for(int i=0;i<labels.Count;i++)Ui.Button(list,labels[i],0,i*84,492,72,actions[i],Ui.Panel,true,21);
         }
         int ResultDestination(bool won,int stage)
         {return won?Math.Min(stage+1,Math.Min(State.unlockedStage,Campaign.Count-1)):stage;}

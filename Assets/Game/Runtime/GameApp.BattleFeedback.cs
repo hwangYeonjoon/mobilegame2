@@ -6,6 +6,8 @@ namespace ScrapGuard
     public partial class GameApp
     {
         AudioClip hitSound,breakSound,pickupSound,growthSound;
+        CombatAudioVoices combatVoices;
+        float nextRobotAudio,musicDuckUntil,impactAt=-10,impactStrength;
         float nextHitAudio,nextBreakAudio,nextPickupAudio,lastStreakKill;
         int streak,lastFeedbackLevel,lastFeedbackXp;
         Text streakLabel,combatNotice;
@@ -13,6 +15,8 @@ namespace ScrapGuard
         readonly System.Collections.Generic.Queue<string> battleNotices=new System.Collections.Generic.Queue<string>();
         void SetupBattleFeedback()
         {
+            if(combatVoices==null)combatVoices=new CombatAudioVoices(gameObject);combatVoices.Stop();
+            nextRobotAudio=musicDuckUntil=0;impactAt=-10;impactStrength=0;
             nextHitAudio=nextBreakAudio=nextPickupAudio=0;lastStreakKill=-10;streak=0;
             lastFeedbackLevel=1;lastFeedbackXp=0;noticeUntil=nextGrowthAudio=0;activeBattleNotice="";battleNotices.Clear();
             combatNotice=Ui.Label(screen,"",55,237,430,45,17,Ui.Mint,TextAnchor.MiddleCenter);
@@ -22,18 +26,51 @@ namespace ScrapGuard
             hitSound=CombatSoundBank.Get(0);breakSound=CombatSoundBank.Get(1);
             pickupSound=CombatSoundBank.Get(2);growthSound=CombatSoundBank.Get(3);
         }
-        void FeedbackSound(AudioClip clip){if(State.sound && audioSource!=null && clip!=null)audioSource.PlayOneShot(clip,.45f);}
+        void FeedbackSound(AudioClip clip)
+        {
+            int priority=clip==hitSound?10:clip==pickupSound?15:clip==breakSound?30:clip==growthSound?70:25;
+            CombatSound(clip,priority<=15?.24f:priority==30?.34f:.42f,priority);
+        }
+        void CombatSound(AudioClip clip,float gain,int priority,bool variation=true)
+        {
+            if(!State.sound||clip==null||smokeCapturing)return;
+            if(combat!=null&&!combat.Ended)
+            {
+                if(battlePaused||networkBusy||adBusy)return;
+                if(combatVoices==null)combatVoices=new CombatAudioVoices(gameObject);
+                combatVoices.Play(clip,gain,priority,variation);
+                if(priority>=60)musicDuckUntil=Mathf.Max(musicDuckUntil,Time.unscaledTime+(priority>=80?.65f:.18f));
+            }
+            else if(audioSource!=null)audioSource.PlayOneShot(clip,gain);
+        }
+        void CombatImpulse(float strength)
+        {impactAt=combat.Elapsed;impactStrength=Mathf.Min(strength,2.4f);}
+        Vector2 ImpactOffset()
+        {
+            if(visualBudget.Compact||PlayerPrefs.GetInt("scrapguard.impact.motion",1)==0)return Vector2.zero;
+            float t=Mathf.Clamp01(1-(combat.Elapsed-impactAt)/.16f);
+            return new Vector2(Mathf.Sin(combat.Elapsed*105),Mathf.Cos(combat.Elapsed*91))*(impactStrength*t*t);
+        }
         void HitFeedback()
         {
-            if(combat.Elapsed>=nextHitAudio){nextHitAudio=combat.Elapsed+.07f;FeedbackSound(hitSound);}
+            if(combat.Elapsed>=nextHitAudio){nextHitAudio=combat.Elapsed+.1f;FeedbackSound(hitSound);}
         }
         void EventFeedback(BattleEffect effect)
         {
+            if(effect.robot&&(effect.kind==4||effect.kind>=11)&&combat.Elapsed>=nextRobotAudio)
+            {
+                nextRobotAudio=combat.Elapsed+.22f;
+                bool winter=combat.MachineDesign==ScrapGuard.Core.WinterDelivery.Robot;
+                int frame=ScrapGuard.Core.RobotAssembly.Frame(combat.MachineDesign);
+                CombatSound(CombatSoundBank.Get(winter?12:frame==0?5:frame==1?1:6),.52f,60);
+                CombatImpulse(frame==0?1.7f:1.1f);
+                if(!visualBudget.Compact)PulseHaptics(12);
+            }
             if(effect.kind==1)PulseHaptics(20);
             if(effect.kind==5)
             {
                 streak=combat.Elapsed-lastStreakKill<2.5f?streak+1:1;lastStreakKill=combat.Elapsed;
-                if(combat.Elapsed>=nextBreakAudio){nextBreakAudio=combat.Elapsed+.1f;FeedbackSound(breakSound);}
+                if(combat.Elapsed>=nextBreakAudio){nextBreakAudio=combat.Elapsed+.13f;FeedbackSound(breakSound);}
             }
             if(effect.kind==7)
             {

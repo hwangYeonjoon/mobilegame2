@@ -91,7 +91,7 @@ namespace ScrapGuard.Core
     {
         public bool RobotSeasonBattle {get{return RobotSeason.IsMode(Mode);}}
         public readonly bool SeekerUnlocked;
-        public bool RobotDesignUnlocked(int id){return RobotAssembly.Valid(id)&&(id!=RobotSeason.Seeker||SeekerUnlocked);}
+        public bool RobotDesignUnlocked(int id){return RobotAssembly.Valid(id)&&(id!=RobotSeason.Seeker||SeekerUnlocked)&&(id!=WinterDelivery.Robot||SnowflowerUnlocked);}
         void InitializeRobotSeason()
         {
             Skills[0]=3;Skills[4]=2;Level=7;

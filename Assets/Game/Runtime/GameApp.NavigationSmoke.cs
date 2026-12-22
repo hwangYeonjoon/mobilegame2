@@ -10,13 +10,22 @@ namespace ScrapGuard
         {
             int oldGoal=PlayerPrefs.GetInt(RobotGoalKey,0);PlayerPrefs.DeleteKey(RobotGoalKey);
             DismissTitleScreen();CloseModal();Show("home");yield return Capture("01-home-first");
+            if(!FirstAssemblyJourney)smokeErrors.Add("Fresh profile did not show the first assembly journey");
+            foreach(var button in screen.GetComponentsInChildren<UnityEngine.UI.Button>())
+                if(button.GetComponentInChildren<UnityEngine.UI.Text>().text=="상점"||button.GetComponentInChildren<UnityEngine.UI.Text>().text=="로봇")smokeErrors.Add("First journey exposed extra bottom tabs");
+            ClickVisibleButton("더 보기");yield return Capture("01b-first-activities");
+            foreach(var button in screen.GetComponentsInChildren<UnityEngine.UI.Button>())
+                if(button.GetComponentInChildren<UnityEngine.UI.Text>().text=="길드 · 지원 대원")smokeErrors.Add("First journey exposed advanced activities by default");
+            ClickVisibleButton("추가 활동 펼치기");yield return Capture("01c-expanded-activities");
+            if(!expandedActivities)smokeErrors.Add("Optional activities were inaccessible");
+            ClickVisibleButton("추가 활동 접기");Show("home");
             ClickVisibleButton("강화");if(page!="growth")smokeErrors.Add("Bottom upgrade route failed");
             yield return Capture("02-upgrade");
             string weapon=State.equipped[0];int level=State.items.Find(i=>i.id==weapon).level;
             ClickVisibleButton("강화 +1");
             if(State.items.Find(i=>i.id==weapon).level!=level+1)smokeErrors.Add("Equipped weapon upgrade failed");
-            yield return Capture("03-upgrade-applied");ClickVisibleButton("상점");yield return Capture("04-shop");
-            ClickVisibleButton("로봇");yield return Capture("05-codex");
+            yield return Capture("03-upgrade-applied");ClickVisibleButton("더 보기");ClickVisibleButton("상점");yield return Capture("04-shop");
+            ClickVisibleButton("더 보기");ClickVisibleButton("로봇 도감");yield return Capture("05-codex");
             string before=JsonUtility.ToJson(State);
             foreach(int id in new[]{1,5,9,10})foreach(int rank in new[]{1,2}){RobotCodexDetail(id,rank);yield return Capture("06-robot-"+id+"-"+rank);}
             for(int p=0;p<3;p++){RobotPartSources(p==0?1:p==1?5:9,p,1);yield return Capture("07-source-"+p);}

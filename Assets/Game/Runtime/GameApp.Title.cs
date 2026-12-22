@@ -59,7 +59,7 @@ namespace ScrapGuard
             if(titleScreen==null || networkBusy)return;
             HideTitleScreen();
             if(!Online)cloud.Disconnect();
-            if(!smokeActive && (!Online || cloudReady) && !networkBusy && !State.guideIntroSeen)Change(new ScrapGuard.Core.GameCommand("guide_seen"),GuidePanel);
+            if(!smokeActive && (!Online || cloudReady) && !networkBusy && !State.guideIntroSeen)Change(new ScrapGuard.Core.GameCommand("guide_seen"));
         }
         void HideTitleScreen()
         {

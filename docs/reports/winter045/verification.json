@@ -1,0 +1,36 @@
+{
+  "core": {
+    "passed": 141,
+    "failed": 0
+  },
+  "server": {
+    "passed": 510,
+    "failed": 0
+  },
+  "unityEditMode": {
+    "passed": 197,
+    "failed": 0
+  },
+  "playtestReport": {
+    "passed": 6,
+    "failed": 0
+  },
+  "localizationMissing": 0,
+  "macOS": {
+    "winterUIErrors": 0,
+    "winterCloudUIErrors": 0,
+    "navigationUIErrors": 0,
+    "assaultUIErrors": 0
+  },
+  "mailbox": [
+    "exact reward",
+    "receipt on reconnect",
+    "one-time claim",
+    "claim-all duplicate rejection"
+  ],
+  "limitations": [
+    "No connected Android device; low-end performance and physical audio/touch not validated."
+  ],
+  "playSubmission": "pending",
+  "reviewServer": "pending"
+}

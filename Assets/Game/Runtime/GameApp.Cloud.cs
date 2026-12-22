@@ -36,7 +36,9 @@ namespace ScrapGuard
             if (reply.state == null) return;
             if (Store == localStore) Store = new ProfileStore(cloudCachePath);
             Store.ReplaceRemote(reply.state); selectedStage = Math.Min(State.unlockedStage, selectedStage);
+            if(reply.mailbox!=null)mailboxReceived=Time.realtimeSinceStartup;
             cloudReady = true;
+            RefreshMailEntry();
         }
         IEnumerator SubmitCloud(GameCommand command, Action<ServerReply> done)
         {
@@ -59,7 +61,7 @@ namespace ScrapGuard
             }
             SetNetworkBusy(false); Show(page); Toast(reply.message);
             if (!reply.success || !string.IsNullOrEmpty(State.activeRun)) AccountPanel();
-            else if(titleScreen==null && !smokeActive && !State.guideIntroSeen)Change(new GameCommand("guide_seen"),GuidePanel);
+            else if(titleScreen==null && !smokeActive && !State.guideIntroSeen)Change(new GameCommand("guide_seen"));
         }
         void AccountPanel()
         {
@@ -102,7 +104,7 @@ namespace ScrapGuard
                 yield break;
             }
             Toast("수호대가 연결됐어요. 진행 상황이 서버에 저장됩니다.");
-            if(!State.guideIntroSeen)Change(new GameCommand("guide_seen"),GuidePanel);
+            if(!State.guideIntroSeen)Change(new GameCommand("guide_seen"));
         }
         void ManualAccountPanel()
         {

@@ -9,6 +9,15 @@ namespace ScrapGuard
     public sealed partial class CloudClient
     {
         public ContentCatalog Content {get;private set;}
+        public IEnumerator RefreshState(Action<ServerReply> done)
+        {
+            yield return Request("/v1/bootstrap","GET",null,(body,status)=>
+            {
+                var reply=Parse(body,status);
+                if(reply.state!=null&&!Persist(()=>Accept(reply))){done(StorageFailure());return;}
+                done(reply);
+            });
+        }
         string contentEndpoint;float contentReceived,contentAttempt=-100;bool contentLoading;
         void ObserveContent(ContentCatalog catalog)
         {if(catalog==null)return;Content=catalog;contentEndpoint=Session.endpoint;contentReceived=Time.realtimeSinceStartup;}

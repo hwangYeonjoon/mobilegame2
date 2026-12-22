@@ -57,7 +57,7 @@ public sealed partial class GameRepository
         InitializeRefunds(db,path);
         InitializeAds(db);
         InitializeOperations(db);
-        InitializeMetrics(db);InitializeContent(db);InitializeCoupons(db);
+        InitializeMetrics(db);InitializeContent(db);InitializeCoupons(db);InitializeMailbox(db);
     }
     SqliteConnection Open() { var db = new SqliteConnection(connectionString); db.Open(); return db; }
     static SqliteCommand Sql(SqliteConnection db, SqliteTransaction tx, string text, params (string, object)[] args)
@@ -94,7 +94,7 @@ public sealed partial class GameRepository
     ServerReply Reply(Account a, string message = "동기화 완료", bool success = true)
     {
         new Economy(a.State, clock).RefreshDay();
-        return new ServerReply { success = success, message = message, playerId = a.Id, content=Content(), metricsConsent=MetricsConsent(a.Id), state = a.State, revision = a.Revision, serverTime = clock().ToString("O"),
+        return new ServerReply { success = success, message = message, playerId = a.Id, content=Content(), mailbox=Inbox(a.Id), metricsConsent=MetricsConsent(a.Id), state = a.State, revision = a.Revision, serverTime = clock().ToString("O"),
             ticket = string.IsNullOrEmpty(a.State.activeRun) ? null : new BattleTicket { id = a.State.activeRun, stage = a.State.activeStage, seed = a.RunSeed, rulesVersion = a.RunRules, mode=a.State.activeMode, week=a.State.activeWeek, hasSupport=a.RunSupport!=null, support=a.RunSupport==null?null:Decode<SupportSnapshot>(a.RunSupport) } };
     }
     public ServerReply Register(string secret)
@@ -134,7 +134,8 @@ public sealed partial class GameRepository
             int gold = a.State.gold, gems = a.State.gems, parts = a.State.parts, shards=a.State.coreShards;
             var blueprintBalances=Enumerable.Range(0,Campaign.Regions.Length).Select(i=>Workshop.Region(a.State,i).blueprints).ToArray();
             var e = new Economy(a.State, clock); CommandResult result;
-            if(command.type=="coupon_redeem")result=RedeemCoupon(db,tx,a,command.value);
+            if(command.type=="mail_claim")result=ClaimMail(db,tx,a,command.id);
+            else if(command.type=="coupon_redeem")result=RedeemCoupon(db,tx,a,command.value);
             else if(command.type=="metrics_consent")result=SetMetricsConsent(db,tx,a,command.enabled);
             else if (command.type == "battle_start")
             {

@@ -7,6 +7,82 @@ import statistics
 from pathlib import Path
 
 
+def event_time(event):
+    value = dt.datetime.fromisoformat(event['at'].replace('Z', '+00:00'))
+    # Legacy exports without an offset were written in UTC.
+    return value.replace(tzinfo=value.tzinfo or dt.timezone.utc).astimezone(dt.timezone.utc)
+
+
+def linked_battles(people):
+    """Only join explicit local run keys; never guess from adjacent events."""
+    runs = []
+    for participant, indexed in people.items():
+        by_run = collections.defaultdict(list)
+        for event in indexed.values():
+            if event.get('run'):
+                by_run[event['run']].append(event)
+        for events in by_run.values():
+            events.sort(key=event_time)
+            starts = [e for e in events if e['kind'] == 'battle_start']
+            if not starts:
+                continue  # Consent started late, or the retained export is incomplete.
+            start = starts[0]
+            events = [e for e in events if event_time(e) >= event_time(start)]
+            terminal = next((e for e in events if e['kind'] == 'battle_terminal'
+                             and e['subject'] in ('win', 'loss', 'abandoned')), None)
+            milestones = {}
+            for event in events:
+                if event['kind'] not in ('robot_milestone', 'battle_milestone'):
+                    continue
+                value = event.get('value')
+                if isinstance(value, (int, float)) and 0 <= value <= 3600:
+                    milestones.setdefault(event['subject'], value)
+            runs.append(dict(participant=participant, start=start, terminal=terminal,
+                             milestones=milestones,
+                             saved=any(e['kind'] == 'battle_end' for e in events),
+                             save_failed=any(e['kind'] == 'battle_save' and e['subject'] == 'failed' for e in events)))
+    return sorted(runs, key=lambda r: event_time(r['start']))
+
+
+def flow_summary(runs):
+    outcomes = collections.Counter(r['terminal']['subject'] for r in runs if r['terminal'])
+    milestones = {}
+    for name, target in (('first_enemy', 3), ('parts_ready', 60), ('first_craft', 60),
+                         ('first_board', 60), ('first_specialized_board', 60)):
+        values = [r['milestones'][name] for r in runs if name in r['milestones']]
+        milestones[name] = dict(observed_runs=len(values), target_seconds=target,
+                                within_target_runs=sum(v <= target for v in values),
+                                median_seconds=statistics.median(values) if values else None)
+    return dict(started_runs=len(runs), participants=len({r['participant'] for r in runs}),
+                terminal_outcomes=dict(outcomes), terminal_observed_runs=sum(outcomes.values()),
+                no_terminal_observed_runs=len(runs)-sum(outcomes.values()),
+                saved_result_runs=sum(r['saved'] for r in runs),
+                save_failure_observed_runs=sum(r['save_failed'] for r in runs),
+                milestones=milestones)
+
+
+def journey_report(people):
+    runs = linked_battles(people)
+    stages, intros = collections.defaultdict(list), collections.defaultdict(list)
+    first_intro = {}
+    for run in runs:
+        start = run['start']
+        build = (start.get('version') or 'unknown') + ' / ' + (start.get('platform') or 'unknown')
+        stages[build + ' / stage_' + str(start['number']+1) + ' / ' + start['subject']].append(run)
+        if start.get('intro') and start['subject'] == 'campaign' and run['participant'] not in first_intro:
+            first_intro[run['participant']] = run
+            intros[build].append(run)
+    first = {}
+    for build, cohort in intros.items():
+        row = flow_summary(cohort)
+        row['later_campaign_observed_participants'] = sum(any(
+            other['participant'] == run['participant'] and other['start']['subject'] == 'campaign'
+            and event_time(other['start']) > event_time(run['start']) for other in runs) for run in cohort)
+        first[build] = row
+    return dict(by_build_platform_stage={key: flow_summary(group) for key, group in stages.items()},
+                first_observed_intro_by_build_platform=first)
+
+
 def summarize(paths, as_of=None):
     people = collections.defaultdict(dict)
     excluded = 0
@@ -32,7 +108,7 @@ def summarize(paths, as_of=None):
     for participant, indexed in people.items():
         observed = set()
         for event in indexed.values():
-            when = dt.datetime.fromisoformat(event['at'].replace('Z', '+00:00')).date()
+            when = event_time(event).date()
             observed.add(when)
             cohort = cohorts[(event.get('version') or 'unknown') + ' / ' + (event.get('platform') or 'unknown')]
             cohort['participants'].add(participant)
@@ -79,12 +155,12 @@ def summarize(paths, as_of=None):
             'reported_p95_ms_range': [min(frames), max(frames)] if frames else None,
             'replay_interest_responses': dict(cohort['replay_interest_responses'])}
     robot_summary = {key: {name: {'observed_events': len(values), 'median_seconds': statistics.median(values), 'range_seconds': [min(values), max(values)]} for name, values in samples.items()} for key, samples in robot_samples.items()}
-    return {'robot_milestones_by_build_platform_stage': robot_summary, 'robot_discovery_events': {key: dict(values) for key, values in discovery.items()}, 'combat_quality_by_build_platform': quality, 'participants': len(days), 'excluded_test_events': excluded,
+    return {'linked_battle_flow': journey_report(people), 'robot_milestones_by_build_platform_stage': robot_summary, 'robot_discovery_events': {key: dict(values) for key, values in discovery.items()}, 'combat_quality_by_build_platform': quality, 'participants': len(days), 'excluded_test_events': excluded,
             'events': dict(counts), 'interested_participants': {k: len(v) for k, v in groups.items() if 'interest:' in k},
             'gems_earned': gems_in, 'gems_spent': gems_out,
             'battle_starts': dict(starts), 'battle_ends': dict(ends),
             'observed_retention': retention,
-            'limits': 'Robot milestone times are observed event samples, not completion rates; missing samples do not prove failure. parts_ready means any uncrafted design, not a fixed bot target; observed at approximately 0.25-second intervals. An unprompted workshop open does not prove independent button discovery. Opt-in sample; first observed day is not installation day. 14-day local retention, voluntary exports and consent changes can bias results. Interest is not a cash purchase; cosmetic_purchase uses game gems. Unfinished battles are not proven quits. Replay-interest responses are intentions, not measured retention; per-run p95 is capped at 250 ms and is not a population percentile.'}
+            'limits': 'Linked flow includes only explicit run keys with an observed start. First observed intro is one retained campaign intro per participant, not a verified new install. Later campaign means a later observed start (including retries), not proven immediate replay intent. Missing terminals/milestones are unobserved, not proven quits/failures; explicit abandoned is a manual end. Saved results and local terminal outcomes are separate. Old exports remain event samples and are excluded from linked flow. Robot milestone times outside linked flow are event samples, not completion rates. parts_ready means any uncrafted design; observed at approximately 0.25-second intervals. First enemy means an enemy in simulation, not verified on-screen contact. Timing is simulation time, excluding pauses and menus. An unprompted workshop open does not prove independent button discovery. Opt-in sample; UTC first observed activity day is not installation day. 14-day local retention, voluntary exports and consent changes can bias results. Interest is not a cash purchase; cosmetic_purchase uses game gems. Replay-interest responses are intentions, not measured retention; per-run p95 is capped at 250 ms and is not a population percentile.'}
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)

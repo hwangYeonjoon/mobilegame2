@@ -11,13 +11,36 @@ namespace ScrapGuard
         int frameSamples,slowFrames;double frameSeconds;
         readonly int[] frameHistogram=new int[251];
         int peakEnemies;string ratedRun;
+        string researchRun;
+        bool researchIntro,researchTerminal,firstEnemyObserved;
         void SetupResearch(string profile)
         {
             research=new PlaytestJournal(Path.Combine(Path.GetDirectoryName(profile),"playtest-journal.json"));
-            Track("session","start");
+            Track("session","start",State.totalRuns);
         }
         void Track(string kind,string subject,int number=0,float value=0)
-        {research?.Add(kind,subject,number,value,smokeActive || Array.IndexOf(Environment.GetCommandLineArgs(),"-smoke")>=0 || State.testProgress || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("SCRAP_TEST_RUN")));}
+        {research?.Add(kind,subject,number,value,smokeActive || Array.IndexOf(Environment.GetCommandLineArgs(),"-smoke")>=0 || State.testProgress || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("SCRAP_TEST_RUN")),combat==null?"":researchRun,combat!=null&&researchIntro);}
+        void BeginCombatResearch()
+        {
+            // Local random key, deliberately unrelated to a server ticket or account.
+            researchRun=Guid.NewGuid().ToString("N");researchIntro=combat.IntroBattle;
+            researchTerminal=firstEnemyObserved=false;
+            Track("battle_start",string.IsNullOrEmpty(combat.Mode)?"campaign":combat.Mode,combat.Stage);
+        }
+        void ObserveCombatResearch()
+        {
+            if(!firstEnemyObserved&&combat.Enemies.Count>0)
+            {firstEnemyObserved=true;Track("battle_milestone","first_enemy",combat.Stage,combat.Elapsed);}
+        }
+        void FinishCombatResearch()
+        {
+            if(researchTerminal)return;
+            researchTerminal=true;
+            string outcome=combat.Won?"win":combat.Report().cause==(int)DamageCause.Abandoned?"abandoned":"loss";
+            Track("battle_terminal",outcome,combat.Stage,combat.Elapsed);
+            RecordCombatQuality();
+            Track("performance","battle",slowFrames,frameSamples==0?0:(float)(frameSamples/frameSeconds));
+        }
         void MeasureFrame()
         {
             if(combat==null||combat.Ended||battlePaused||combat.Choosing)return;
@@ -46,8 +69,8 @@ namespace ScrapGuard
         void ResearchPanel()
         {
             var card=Dialog("플레이 테스트 기록","기록은 이 기기에만 저장됩니다. 자동 전송하지 않아요.",860);
-            Ui.Label(card,"선택 동의 시 화면 이동, 전투 결과, 보석 증감,\\n의상 관심도·로봇 조립 선택·전투 프레임을 기록합니다.\\n이름·계정 코드·광고 식별자는 기록하지 않아요.\\n최근 14일, 최대 2,000건을 보관합니다.".Replace("\\n","\n"),24,140,444,133,16,Ui.Muted);
-            Ui.Button(card,research.Data.consent?"기록 켜짐 · 끄기":"기록 꺼짐 · 동의하고 켜기",24,300,444,53,()=>{research.Consent(!research.Data.consent);if(research.Data.consent)Track("session","start");ResearchPanel();},Ui.Mint,true,17);
+            Ui.Label(card,"선택 동의 시 앱 복귀, 화면 이동, 전투 흐름, 보석 증감,\n의상 관심도·로봇 조립 선택·전투 프레임을 기록합니다.\n이름·계정 코드·광고 식별자는 기록하지 않아요.\n최근 14일, 최대 2,000건을 보관합니다.",24,140,444,133,16,Ui.Muted);
+            Ui.Button(card,research.Data.consent?"기록 켜짐 · 끄기":"기록 꺼짐 · 동의하고 켜기",24,300,444,53,()=>{research.Consent(!research.Data.consent);if(research.Data.consent)Track("session","start",State.totalRuns);ResearchPanel();},Ui.Mint,true,17);
             Ui.Label(card,"저장된 기록 "+research.Data.events.Count+"건\n전투 중 느린 프레임 "+slowFrames+" / "+frameSamples,24,374,444,62,16,Ui.Muted);
             Ui.Button(card,"기록 파일 내보내기",24,465,444,52,()=>{
                 try {string path=research.Export();GUIUtility.systemCopyBuffer=path;Toast("파일 저장 완료 · 경로를 복사했어요.");}

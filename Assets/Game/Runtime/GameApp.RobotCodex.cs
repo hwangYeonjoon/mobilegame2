@@ -11,7 +11,7 @@ namespace ScrapGuard
             get
             {
                 int id=PlayerPrefs.GetInt(RobotGoalKey,0);
-                return RobotAssembly.Valid(id)&&(id!=RobotSeason.Seeker||RobotSeason.HasBlueprint(State))?id:0;
+                return WinterDelivery.DesignOwned(State,id)?id:0;
             }
         }
         int BattleRobotGoal()
@@ -23,7 +23,7 @@ namespace ScrapGuard
         }
         void SetRobotGoal(int id)
         {
-            if(!RobotAssembly.Valid(id)||id==RobotSeason.Seeker&&!RobotSeason.HasBlueprint(State))return;
+            if(!WinterDelivery.DesignOwned(State,id))return;
             PlayerPrefs.SetInt(RobotGoalKey,id);PlayerPrefs.Save();Track("robot_codex","goal",id);
             Show("home");Toast(RobotAssembly.Name(id)+" · 출격 후 필요한 부품을 안내해요.");
         }
@@ -44,12 +44,12 @@ namespace ScrapGuard
             for(int i=1;i<=RobotAssembly.Count;i++)
             {
                 int id=i;var record=State.robotRecords.Find(r=>r!=null&&r.design==id);bool built=record!=null&&record.rank>=1;
-                bool locked=id==RobotSeason.Seeker&&!RobotSeason.HasBlueprint(State);
+                bool locked=!WinterDelivery.DesignOwned(State,id);
                 var row=Ui.Box(list,0,(id-1)*225,492,213,Ui.Panel).transform;
                 RobotRigView.Draw(row,6,14,162,id,1,RobotStyles.Active(State,RobotAssembly.Frame(id)));
                 Ui.Label(row,RobotAssembly.Name(id),180,12,298,32,21,RobotRigView.Accent(RobotAssembly.Frame(id)));
                 Ui.Label(row,RobotAssembly.Detail(id),180,51,298,58,14,Ui.Ink);
-                Ui.Label(row,locked?"공방에서 설계 영구 제작 필요":RobotRecipeText(id,0),180,113,298,33,16,Ui.Gold);
+                Ui.Label(row,locked?(id==WinterDelivery.Robot?"우편함에서 크리스마스 선물 수령":"공방에서 설계 영구 제작 필요"):RobotRecipeText(id,0),180,113,298,33,16,Ui.Gold);
                 Ui.Label(row,built?(record.rank>=2?"완성형 조립 기록 ✓":"특화형 조립 기록 ✓"):"아직 조립하지 않은 특화형",14,166,276,30,15,built?Ui.Mint:Ui.Muted);
                 Ui.Button(row,SavedRobotGoal==id?"목표 · 재료 보기":"모습 · 재료 보기",300,157,178,44,()=>RobotCodexDetail(id),SavedRobotGoal==id?Ui.Mint:Ui.Raised,true,16);
             }
@@ -57,18 +57,18 @@ namespace ScrapGuard
         void RobotCodexDetail(int id,int rank=1)
         {
             if(!RobotAssembly.Valid(id))return;
-            bool locked=id==RobotSeason.Seeker&&!RobotSeason.HasBlueprint(State);int frame=RobotAssembly.Frame(id);
+            bool locked=!WinterDelivery.DesignOwned(State,id);int frame=RobotAssembly.Frame(id);
             var card=Dialog(RobotAssembly.Name(id),SavedRobotGoal==id?"현재 조립 목표 · 이 기기에 저장됨":"완성된 모습을 보고, 다음 출격에서 만들 로봇을 골라요.",870);
             RobotRigView.Draw(card,12,127,220,id,rank,RobotStyles.Active(State,frame));
             Ui.Label(card,rank==1?"특화형":"완성형",244,151,224,34,25,RobotRigView.Accent(frame));
             Ui.Label(card,RobotAssembly.Detail(id),244,199,224,92,17,Ui.Ink);
             Ui.Button(card,"특화형 모습",24,351,214,43,()=>RobotCodexDetail(id,1),rank==1?Ui.Mint:Ui.Raised,true,18);
             Ui.Button(card,"완성형 모습",254,351,214,43,()=>RobotCodexDetail(id,2),rank==2?Ui.Mint:Ui.Raised,true,18);
-            int choices=frame==0?4:3;float width=444f/choices;
+            int choices=frame==0||frame==2?4:3;float width=444f/choices;
             for(int i=0;i<choices;i++)
             {
-                int next=i==3?RobotSeason.Seeker:frame*3+i+1;
-                Ui.Button(card,i==3?"유도":RobotAssembly.Supports[i],24+i*width,410,width-6,39,()=>RobotCodexDetail(next,rank),id==next?Ui.Blue:Ui.Raised,true,17);
+                int next=i==3?(frame==2?WinterDelivery.Robot:RobotSeason.Seeker):frame*3+i+1;
+                Ui.Button(card,i==3?(frame==2?"눈꽃":"유도"):RobotAssembly.Supports[i],24+i*width,410,width-6,39,()=>RobotCodexDetail(next,rank),id==next?Ui.Blue:Ui.Raised,true,17);
             }
             Ui.Label(card,rank==1?"특화형 제작에 필요한 전투 부품":"특화형 제작 후, 아래 부품을 추가로 회수",24,463,444,29,17,Ui.Gold);
             var cost=RobotAssembly.Recipe(id,rank-1);
@@ -79,7 +79,7 @@ namespace ScrapGuard
                 Ui.Button(card,"획득처",340,y,128,33,()=>RobotPartSources(id,p,rank),Ui.Raised,cost[p]>0,16);
             }
             Ui.Label(card,"출격할 때 전투 부품은 0개부터 시작해요.\n상단 공용 부품은 장비 강화용으로, 조립에 쓰지 않아요.",24,637,444,49,15,Ui.Muted);
-            Ui.Button(card,locked?"유도 포신 설계 · 영구 제작 보기":"이 로봇을 목표로 · 출격 준비",24,708,444,56,()=>{if(locked)SeekerBlueprintPanel();else SetRobotGoal(id);},Ui.Mint,true,19);
+            Ui.Button(card,locked?(id==WinterDelivery.Robot?"우편함 · 눈꽃 수호기 선물":"유도 포신 설계 · 영구 제작 보기"):"이 로봇을 목표로 · 출격 준비",24,708,444,56,()=>{if(locked){if(id==WinterDelivery.Robot)OpenMailbox();else SeekerBlueprintPanel();}else SetRobotGoal(id);},Ui.Mint,true,19);
             Ui.Button(card,"로봇 도감으로",24,783,214,45,()=>Show("robots"),Ui.Raised,true,17);
             Ui.Button(card,locked?"공방에서 재료 확인":"목표 없이 자유 조립",254,783,214,45,()=>{PlayerPrefs.DeleteKey(RobotGoalKey);PlayerPrefs.Save();Show("home");},Ui.Raised,!locked,16);
         }
@@ -110,7 +110,7 @@ namespace ScrapGuard
                 Ui.Label(card,"이 작전의 주요 적 · "+RobotAssembly.Parts[part]+" 회수",122,y+42,346,35,16,Ui.Mint);
             }
             Ui.Label(card,(regular?"주요 적과 부품 운반 적을 찾아보세요.":"이 작전에서는 부품 운반 적의 표식을 확인하세요.")+"\n포 / 동 / 장 표식은 각각 포신 / 구동부 / 장갑이에요.\n이번 판에서만 사용 · 다음 판으로 재료가 쌓이지 않아요.",24,489,444,90,16,Ui.Muted);
-            Ui.Button(card,"작전 "+(stage+1).ToString("D2")+" 출격 준비",24,602,444,55,()=>{selectedStage=stage;SetRobotGoal(design);},Ui.Mint,design!=RobotSeason.Seeker||RobotSeason.HasBlueprint(State),19);
+            Ui.Button(card,"작전 "+(stage+1).ToString("D2")+" 출격 준비",24,602,444,55,()=>{selectedStage=stage;SetRobotGoal(design);},Ui.Mint,WinterDelivery.DesignOwned(State,design),19);
             Ui.Button(card,"로봇으로 돌아가기",24,682,444,45,()=>RobotCodexDetail(design,rank),Ui.Raised,true,17);
         }
     }

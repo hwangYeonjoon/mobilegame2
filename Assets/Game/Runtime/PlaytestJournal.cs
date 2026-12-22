@@ -7,7 +7,8 @@ namespace ScrapGuard
 {
     [Serializable] public sealed class PlaytestEvent
     {
-        public string id, session, at, kind, subject, version, platform;
+        public string id, session, run, at, kind, subject, version, platform;
+        public bool intro;
         public int number; public float value; public bool test;
     }
     [Serializable] public sealed class PlaytestData
@@ -37,10 +38,11 @@ namespace ScrapGuard
             foreach(char c in s)if(!(c>='a'&&c<='z'||c>='0'&&c<='9'||c=='_'))return false;
             return true;
         }
-        public void Add(string kind,string subject,int number=0,float value=0,bool test=false)
+        public void Add(string kind,string subject,int number=0,float value=0,bool test=false,string run="",bool intro=false)
         {
             if(!Data.consent||!Safe(kind)||!Safe(subject)||float.IsNaN(value)||float.IsInfinity(value))return;
-            Data.events.Add(new PlaytestEvent{id=Guid.NewGuid().ToString("N"),session=session,at=now().ToUniversalTime().ToString("O"),kind=kind,subject=subject,number=number,value=value,test=test,version=Application.version,platform=Application.platform.ToString()});Prune();Save();
+            if(!string.IsNullOrEmpty(run)&&!Guid.TryParseExact(run,"N",out _))return;
+            Data.events.Add(new PlaytestEvent{id=Guid.NewGuid().ToString("N"),session=session,run=run,intro=intro,at=now().ToUniversalTime().ToString("O"),kind=kind,subject=subject,number=number,value=value,test=test,version=Application.version,platform=Application.platform.ToString()});Prune();Save();
         }
         void Prune()
         {

@@ -22,6 +22,7 @@ namespace ScrapGuard.Core
         public string message, playerId, serverTime, code;
         public ReleasePolicy release;
         public ContentCatalog content;
+        public MailboxSnapshot mailbox;
         public bool metricsConsent;
         public long revision;
         public GameState state;
@@ -39,6 +40,7 @@ namespace ScrapGuard.Core
         {
             switch (c.type)
             {
+                case "mail_claim": return CommandResult.Fail("우편 보상은 서버 계정에서만 받을 수 있어요.");
                 case "coupon_redeem": return CommandResult.Fail("쿠폰은 서버 계정에서만 등록할 수 있어요.");
                 case "attendance": return e.Attend();
                 case "missions": return e.ClaimMissions();

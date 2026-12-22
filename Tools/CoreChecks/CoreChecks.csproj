@@ -30,6 +30,7 @@
     <Compile Include="Program.cs" />
     <Compile Include="RobotSeasonAudit.cs" />
     <Compile Include="../../Assets/Tests/EditMode/RobotSeasonSpecification.cs" />
+    <Compile Include="../../Assets/Tests/EditMode/WinterSpecification.cs" />
     <Compile Include="../../Assets/Tests/EditMode/RegionalEnemySpecification.cs" />
     <Compile Include="BalanceAudit.cs" />
     <Compile Include="GrowthAudit.cs" />

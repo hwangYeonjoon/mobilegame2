@@ -8,6 +8,8 @@ namespace ScrapGuard
     {
         Image body;readonly Image[] modules=new Image[2];Outline outline;RectTransform socket,rankRing,arrivalRing;int design=-1,rank=-1,style=-1;float size;
         static readonly string[] Art={"RobotFrame-artillery-v1","RobotFrame-walker-v1","RobotFrame-fortress-v1"};
+        float firedAt=-10;
+        public void Recoil(float time){firedAt=time;}
         public static RobotRigView Draw(Transform parent,float x,float y,float size,int id,int level=1,int appearance=0)
         {
             var root=Ui.Rect(parent,"Assembled robot",x,y,size,size);var view=root.gameObject.AddComponent<RobotRigView>();view.size=size;
@@ -22,14 +24,14 @@ namespace ScrapGuard
         public void SetDesign(int id,int level=1,int appearance=0)
         {
             appearance=Mathf.Clamp(appearance,0,4);if(id==design&&level==rank&&style==appearance)return;design=id;rank=level;style=appearance;
-            body.sprite=style>=3?ArenaArt.Cell("RobotRescue-v1",3,2,RobotAssembly.Frame(id),style-3):style==0?ArenaArt.Cell(id==RobotSeason.Seeker?"RobotSeeker-v1":Art[RobotAssembly.Frame(id)],1,1,0,0):ArenaArt.Cell("RobotStyles-v1",3,2,RobotAssembly.Frame(id),style-1);
+            body.sprite=id==WinterDelivery.Robot?ArenaArt.Cell("RobotSnowflower-v1",1,1,0,0):style>=3?ArenaArt.Cell("RobotRescue-v1",3,2,RobotAssembly.Frame(id),style-3):style==0?ArenaArt.Cell(id==RobotSeason.Seeker?"RobotSeeker-v1":Art[RobotAssembly.Frame(id)],1,1,0,0):ArenaArt.Cell("RobotStyles-v1",3,2,RobotAssembly.Frame(id),style-1);
             if(body.sprite==null)Debug.LogError("Missing 2D robot artwork: "+Art[RobotAssembly.Frame(id)]);
             socket.GetComponent<Graphic>().color=Accent(RobotAssembly.Support(id));socket.gameObject.SetActive(level>0);
-            outline.effectColor=style>=3?StyleAccent(style):Accent(RobotAssembly.Frame(id));
+            outline.effectColor=id==WinterDelivery.Robot?Ui.Hex("B7F3FF"):style>=3?StyleAccent(style):Accent(RobotAssembly.Frame(id));
             int support=RobotAssembly.Support(id);int kind=support==0||support==3?2:support==1?3:4;
             for(int i=0;i<2;i++)
             {
-                modules[i].sprite=SalvageArt.Get(kind);modules[i].gameObject.SetActive(level>0);
+                modules[i].sprite=SalvageArt.Get(kind);modules[i].gameObject.SetActive(level>0&&id!=WinterDelivery.Robot);
                 modules[i].rectTransform.anchoredPosition=new Vector2(size*(i==0?.01f:.74f),-size*(support==1?.64f:.43f));
                 modules[i].rectTransform.localEulerAngles=new Vector3(0,0,support==0?(i==0?28:-28):0);
                 modules[i].rectTransform.localScale=Vector3.one*(level>=2?1.17f:1);
@@ -41,6 +43,8 @@ namespace ScrapGuard
         public void Animate(float time,bool moving,float arrival=-1)
         {
             int frame=RobotAssembly.Frame(design);float cycle=Mathf.Sin(time*(frame==1?12:7));
+            float recoil=Mathf.Clamp01(1-(time-firedAt)/.17f);
+            body.rectTransform.localScale=new Vector3(1+recoil*.045f,1-recoil*.045f,1);
             body.rectTransform.localEulerAngles=new Vector3(0,0,moving?cycle*(frame==1?2.5f:1):0);
             body.rectTransform.anchoredPosition=new Vector2(0,moving&&frame==1?Mathf.Abs(cycle)*size*.012f:0);
             socket.localScale=Vector3.one*(1+Mathf.Sin(time*8)*.1f);

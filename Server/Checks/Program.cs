@@ -136,6 +136,7 @@ try
     ApexChecks.Run(folder,Check);
     IdentityChecks.Run(folder,Check);
     CouponChecks.Run(folder,Check);
+    MailboxChecks.Run(folder,Check);
     RestorationChecks.Run(folder,Check);
     WardrobeChecks.Run(folder,Check);
     ReleaseChecks.Run(Check);

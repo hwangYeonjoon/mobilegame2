@@ -65,6 +65,7 @@ namespace ScrapGuard
             else if(type==1)root=Ui.Label(effectLayer,"",0,0,140,35,16).rectTransform;
             else if(type==2){root=Ui.Rect(effectLayer,"Chain arc",0,0,540,960);root.gameObject.AddComponent<LightningArc>().raycastTarget=false;}
             else root=CombatRing.Create(effectLayer,20,Color.white);
+            if(type==0)root.GetComponent<CombatRing>().Spokes=0;
             root.gameObject.SetActive(true);root.localScale=Vector3.one;root.localEulerAngles=Vector3.zero;return root;
         }
         void ReturnEffect(FloatingEffect effect)

@@ -1,6 +1,22 @@
 {
   "entries": [
     {
+      "ko": "첫 목표는 로봇 조립 · 다른 활동은 천천히 살펴보세요.",
+      "en": "Build your first robot. Explore other activities when ready."
+    },
+    {
+      "ko": "추가 활동 펼치기",
+      "en": "More activities"
+    },
+    {
+      "ko": "추가 활동 접기",
+      "en": "Fewer activities"
+    },
+    {
+      "ko": "선택 동의 시 앱 복귀, 화면 이동, 전투 흐름, 보석 증감,\n의상 관심도·로봇 조립 선택·전투 프레임을 기록합니다.\n이름·계정 코드·광고 식별자는 기록하지 않아요.\n최근 14일, 최대 2,000건을 보관합니다.",
+      "en": "With consent: app returns, navigation, battle flow, gem changes,\noutfit interest, robot choices and frame times are recorded.\nNo names, account codes or advertising IDs are recorded.\nStored locally for 14 days, up to 2,000 events."
+    },
+    {
       "ko": "방어",
       "en": "Guard"
     },
@@ -10107,6 +10123,186 @@
     {
       "ko": "리벳은 이미 보유 중이에요. 재료 보상을 받았어요.\n",
       "en": "You already own Rivet. Materials received.\n"
+    },
+    {
+      "ko": "공지",
+      "en": "News"
+    },
+    {
+      "ko": "우편함 · 크리스마스 선물 확인",
+      "en": "Mailbox · Christmas gift"
+    },
+    {
+      "ko": "수령 후 영구 보유 · 서버 계정당 한 번",
+      "en": "Keep forever · Once per server account"
+    },
+    {
+      "ko": "연결을 확인한 뒤 다시 시도해 주세요.",
+      "en": "Check your connection and try again."
+    },
+    {
+      "ko": "우편함",
+      "en": "Mailbox"
+    },
+    {
+      "ko": "선물을 미리 보고 수령하세요. 수령 기록은 계정에 남아요.",
+      "en": "Preview and claim gifts. Receipts stay with your account."
+    },
+    {
+      "ko": "눈꽃 수호기",
+      "en": "Snowflower Guardian"
+    },
+    {
+      "ko": "설계 영구 해금\n골드 500 · 공용 부품 5",
+      "en": "Permanent blueprint\n500 gold · 5 workshop parts"
+    },
+    {
+      "ko": "받은 뒤 조립 목표로 선택하세요.\n다음 전투에서 장갑 4개를 모아 조립할 수 있어요.",
+      "en": "After claiming, set it as your build goal.\nCollect 4 armor parts in battle to build it."
+    },
+    {
+      "ko": "수령 마감: 2027년 1월 11일 23:59 (한국 시간)",
+      "en": "Claim by Jan 11, 2027, 23:59 KST (UTC+9)"
+    },
+    {
+      "ko": "수령 완료 · 계정을 복구해도 기록이 유지돼요.",
+      "en": "Claimed · Restoring your account keeps the receipt."
+    },
+    {
+      "ko": "선물을 받으려면 서버 계정에 연결해 주세요.",
+      "en": "Connect to your server account to claim gifts."
+    },
+    {
+      "ko": "미확인 요청을 계정 화면에서 동기화해 주세요.",
+      "en": "Sync pending requests on the account screen."
+    },
+    {
+      "ko": "진행 중인 작전을 마친 뒤 우편을 받아 주세요.",
+      "en": "Finish your active operation before claiming mail."
+    },
+    {
+      "ko": "최신 우편을 동기화해 주세요.",
+      "en": "Refresh your mailbox to check available gifts."
+    },
+    {
+      "ko": "우편 수령 기간이 아니에요.",
+      "en": "This gift is outside its claim period."
+    },
+    {
+      "ko": "받을 수 있는 선물이 있어요.",
+      "en": "A gift is ready to claim."
+    },
+    {
+      "ko": "선물 받기",
+      "en": "Claim gift"
+    },
+    {
+      "ko": "모두 받기",
+      "en": "Claim all"
+    },
+    {
+      "ko": "눈꽃 수호기를 목표로 · 출격 준비",
+      "en": "Set Snowflower as goal · Prepare"
+    },
+    {
+      "ko": "계정 · 연결 및 동기화",
+      "en": "Account · Connect and sync"
+    },
+    {
+      "ko": "우편 새로고침",
+      "en": "Refresh mailbox"
+    },
+    {
+      "ko": "업데이트 공지",
+      "en": "Update news"
+    },
+    {
+      "ko": "냉기 충격파 · 일반 적 둔화\n낮은 공격력 · 보호막",
+      "en": "Ice shockwave · Slows normal enemies\nLower damage · Shield"
+    },
+    {
+      "ko": "우편함에서 크리스마스 선물 수령",
+      "en": "Claim the Christmas gift in Mailbox"
+    },
+    {
+      "ko": "눈꽃",
+      "en": "Snowflower"
+    },
+    {
+      "ko": "우편함 · 눈꽃 수호기 선물",
+      "en": "Mailbox · Snowflower gift"
+    },
+    {
+      "ko": "타격 화면 흔들림 켜짐",
+      "en": "Impact screen shake ON"
+    },
+    {
+      "ko": "타격 화면 흔들림 꺼짐",
+      "en": "Impact screen shake OFF"
+    },
+    {
+      "ko": "음악: Alexander Ehlers · 효과음: Kenney (CC0)\n겨울 종소리: 자체 제작 · 중요한 효과음에 음악을 낮춰요.",
+      "en": "Music: Alexander Ehlers · SFX: Kenney (CC0)\nWinter bells: original · Music dips for key sounds."
+    },
+    {
+      "ko": "공지 · 크리스마스 업데이트",
+      "en": "News · Christmas update"
+    },
+    {
+      "ko": " · 선물 ",
+      "en": " · Gifts "
+    },
+    {
+      "ko": " · 선물과 수령 기록",
+      "en": " · Gifts and claim history"
+    },
+    {
+      "ko": "공지 · 우편",
+      "en": "News · Mail"
+    },
+    {
+      "ko": "\n선물 ",
+      "en": "\nGifts "
+    },
+    {
+      "ko": "우편 보상은 서버 계정에서만 받을 수 있어요.",
+      "en": "Mail rewards require a server account."
+    },
+    {
+      "ko": "크리스마스 · 눈꽃 수호기 도착",
+      "en": "Christmas · Snowflower Guardian arrives"
+    },
+    {
+      "ko": "전투의 타격·파괴·로봇 공격 소리와 이펙트를 개선했어요.\n\n크리스마스 선물로 눈꽃 수호기를 준비했어요. 냉기 충격파로 주변 적을 늦추는 새로운 로봇이에요.\n\n우편함에서 서버 계정당 한 번 수령하세요. 받은 설계는 영구 보유하며, 전투 부품으로 조립해 탑승할 수 있어요.\n\n수령 마감: 2027년 1월 11일 23:59 (한국 시간)\n공지와 우편함은 홈에서 언제든 다시 열 수 있어요.",
+      "en": "Hits, destruction and robot attacks now have improved sound and effects.\n\nMeet Snowflower Guardian, our Christmas gift! Its ice shockwave slows nearby normal enemies.\n\nClaim it once per server account in Mailbox. Keep the blueprint forever, then collect combat parts to assemble and board it.\n\nClaim by Jan 11, 2027, 23:59 KST (UTC+9).\nReopen News and Mailbox from Home anytime."
+    },
+    {
+      "ko": "크리스마스 로봇 선물",
+      "en": "Christmas robot gift"
+    },
+    {
+      "ko": "함께해 주셔서 고마워요!\n눈꽃 수호기 설계를 영구 해금해 드려요.",
+      "en": "Thanks for playing!\nUnlock the Snowflower Guardian blueprint forever."
+    },
+    {
+      "ko": "냉기 충격파 · 주변 일반 적을 잠시 둔화\n낮은 공격력 · 중장 이동 · 탑승 시 소형 보호막",
+      "en": "Ice shockwave briefly slows nearby normal enemies\nLower damage · Slow movement · Small boarding shield"
+    },
+    {
+      "ko": "우편을 찾을 수 없어요.",
+      "en": "Mail not found."
+    },
+    {
+      "ko": "이미 받은 우편이에요. 수령 기록을 확인해 주세요.",
+      "en": "Already claimed. Check your claim history."
+    },
+    {
+      "ko": "보유 재료를 사용한 뒤 우편을 받아 주세요.",
+      "en": "Spend some materials before claiming this mail."
+    },
+    {
+      "ko": "눈꽃 수호기 영구 해금 · 골드 500 · 공용 부품 5 수령 완료!",
+      "en": "Snowflower unlocked forever! Received 500 gold and 5 workshop parts."
     }
   ]
 }

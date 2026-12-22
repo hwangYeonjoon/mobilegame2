@@ -138,6 +138,7 @@ namespace ScrapGuard
         }
         void OnApplicationPause(bool paused)
         {
+            Track("session",paused?"background":"resume",State.totalRuns);
             if(!paused && !smokeActive && cloud!=null && Root!=null && Time.unscaledTime-lastReleaseCheck>2)StartCoroutine(CheckAppUpdate(false));
             if (paused && updateOverlay==null && !smokeActive && combat != null && !combat.Ended && !combat.Choosing) PauseBattle();
         }
@@ -170,17 +171,21 @@ namespace ScrapGuard
             UpdateBattleMusic();
             page = target; if (!Online) Store.Economy.RefreshDay(); Ui.Clear(screen); CloseModal();
             Ui.Label(screen, "SCRAP GUARD", 24, 20, 300, 25, 14, Ui.Mint);
-            Ui.Label(screen, target == "home" ? "고철 수호대" : target == "growth" ? "강화" : target == "robots" ? "로봇 도감" : target == "more" ? "활동 · 전시" : target == "gear" ? "장비 보관함" : target == "heroes" ? "수호대원" : target == "weekly" ? "주간 로봇 도전" : target == "showcase" ? "나의 전시실" : "상점", 24, 50, 396, 40, 30);
+            noticeEntry=Ui.Button(screen,MailEntryText,312,40,110,48,NoticePanel,Ui.Raised,true,14);
+            Ui.Label(screen, target == "home" ? "고철 수호대" : target == "growth" ? "강화" : target == "robots" ? "로봇 도감" : target == "more" ? "활동 · 전시" : target == "gear" ? "장비 보관함" : target == "heroes" ? "수호대원" : target == "weekly" ? "주간 로봇 도전" : target == "showcase" ? "나의 전시실" : "상점", 24, 50, 280, 40, 30);
             Ui.Button(screen, "설정", 432, 34, 84, 60, Settings, Ui.Raised, true, 16);
             for(int i=0;i<3;i++)walletAmounts[i]=CurrencyArt.Balance(screen,i,24+i*166,104,160);
             RefreshWallet();
             switch (target) { case "growth": GrowthHome(); break; case "robots": RobotCodex(); break; case "more": ActivitiesHome(); break; case "gear": Gear(); break; case "heroes": Heroes(); break; case "shop": Shop(); break; case "showcase": Showcase(); break; case "weekly": WeeklyHub(); break; default: Home(); break; }
-            string[] names = { "상점", "강화", "출격", "로봇", "더 보기" }, pages = { "shop", "growth", "home", "robots", "more" };
+            bool first=FirstAssemblyJourney;
+            string[] names = first?new[]{"출격","강화","더 보기"}:new[]{"상점","강화","출격","로봇","더 보기"};
+            string[] pages = first?new[]{"home","growth","more"}:new[]{"shop","growth","home","robots","more"};
             Ui.Box(screen, 16, MenuHeight-98, 508, 80, Ui.Panel);
-            for (int i = 0; i < 5; i++)
+            float tabWidth=500f/pages.Length;
+            for (int i = 0; i < pages.Length; i++)
             {
                 string p = pages[i]; bool active = p == page || p=="growth"&&(page=="gear"||page=="heroes") || p=="more"&&(page=="showcase"||page=="weekly");
-                Ui.Button(screen, names[i], 24 + i * 100, MenuHeight-94, 92, 72, () => Show(p), active ? Ui.Mint : Ui.Panel, true, 19);
+                Ui.Button(screen, names[i], 24 + i * tabWidth, MenuHeight-94, tabWidth-8, 72, () => Show(p), active ? Ui.Mint : Ui.Panel, true, 19);
             }
             Ui.Label(screen, Online ? "서버에 저장됨" : "로컬 체험 · 기기에 저장됨", 0, MenuHeight-20, 540, 20, 12, Ui.Muted, TextAnchor.MiddleCenter);
         }

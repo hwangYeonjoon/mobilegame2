@@ -46,7 +46,7 @@ namespace ScrapGuard.Core
     public class BattleEffect { public V2 position, end; public string text; public int kind; public float radius; public bool robot; }
     public sealed partial class Combat
     {
-        public const int RulesVersion = 31;
+        public const int RulesVersion = 32;
         public static readonly string[] UltimateNames = Array.ConvertAll(HeroCatalog.All,h=>h.Ultimate);
         public int Hero { get { return hero; } }
         public float UltimateCharge { get; private set; } = 50;
@@ -107,6 +107,7 @@ namespace ScrapGuard.Core
             Blocks=Challenge?new MapRect[0]:Campaign.WorldGeometry(Campaign.Blocks(Definition));
             Zones=Challenge?new MapRect[0]:Campaign.WorldGeometry(Campaign.Zones(Definition));
             SeekerUnlocked=RobotSeasonBattle||RobotSeason.HasBlueprint(state);
+            SnowflowerUnlocked=WinterDelivery.Owned(state);
             if(Mode==SkillTrial.Mode)state=SkillTrial.Loadout();
             else if(RobotSeasonBattle)state=RobotSeason.Loan();
             RunId = runId; Stage = stage; random = new Random(seed); hero = state.selectedHero;

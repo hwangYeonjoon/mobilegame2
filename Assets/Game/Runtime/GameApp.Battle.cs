@@ -31,7 +31,7 @@ namespace ScrapGuard
         Text dangerHint;
         bool battlePaused, choicesShown, resultShown, dragging;
         Vector2 dragStart;
-        class FloatingEffect { public RectTransform root; public float life, total; public bool text; public int pooledType=-1; }
+        class FloatingEffect { public RectTransform root; public float life, total; public bool text, pulse; public float alpha; public int pooledType=-1; }
         public Combat CurrentCombat { get { return combat; } }
         public void StartBattle(int stage, bool quick = false, string mode = "", string supportId = null)
         {
@@ -59,7 +59,7 @@ namespace ScrapGuard
         void OpenBattle(int stage, string id, int seed, bool quick, string mode = "", SupportSnapshot support = null)
         {
             combat = new Combat(State, stage, id, seed, quick, mode, support);replaySeed=seed;
-            Track("battle_start",string.IsNullOrEmpty(mode)?"campaign":mode,stage);frameSamples=slowFrames=peakEnemies=0;frameSeconds=0;Array.Clear(frameHistogram,0,frameHistogram.Length);
+            BeginCombatResearch();frameSamples=slowFrames=peakEnemies=0;frameSeconds=0;Array.Clear(frameHistogram,0,frameHistogram.Length);
             recorder = new ReplayRecorder(); battleAccumulator = 0; finishCommand = null;
             battlePaused = choicesShown = resultShown = dragging = false;reviveDeclined=revivePrompt=false;
             CloseModal(); Ui.Clear(screen); enemyViews.Clear(); bulletViews.Clear(); pickupViews.Clear(); hazardViews.Clear(); floating.Clear(); saws.Clear();
@@ -199,6 +199,7 @@ namespace ScrapGuard
         }
         void RenderBattle()
         {
+            ObserveCombatResearch();
             float presentationDelta=Mathf.Max(0,combat.Elapsed-presentationTime);presentationTime=combat.Elapsed;
             UpdateVisualBudget();scenery.Render(combat.Elapsed,combat.BossArenaActive);particles.Advance(presentationDelta);
             RenderPlayerMotion();
@@ -323,10 +324,11 @@ namespace ScrapGuard
             foreach (var effect in combat.Effects)
             {
                 EventFeedback(effect);
+                if(PresentRobotImpact(effect))continue;
                 if(effect.kind==10)particles.Burst(effect.position,18,Ui.Mint,90,4);
                 if(effect.kind==7 || effect.kind==10)continue;
                 if(effect.kind==3 && boss!=null && effect.text==combat.Definition.Boss+" 출현!")continue;
-                if(effect.kind==5)particles.Burst(effect.position,effect.radius>=23?10:5,Ui.Hex("FFF2B0"),130,5);
+                if(effect.kind==5){particles.Burst(effect.position,effect.radius>=23?14:6,Ui.Hex("FFD08A"),155,5);if(effect.radius>=23)ImpactRing(effect.position,Mathf.Min(120,effect.radius*3),Ui.Gold,.3f);}
                 int robotStyle=effect.robot?BattleRobotStyle(RobotAssembly.Frame(combat.MachineDesign)):0;
                 if(effect.kind==2||effect.kind>=11)particles.Burst(effect.position,12,robotStyle>0?RobotRigView.StyleAccent(robotStyle):Ui.Hex("FFBF72"),130,robotStyle==1?5:3);
                 if (floating.Count >= visualBudget.FloatingLimit) continue;
@@ -363,7 +365,10 @@ namespace ScrapGuard
                 var f = floating[i]; f.life -= presentationDelta;
                 if (f.life <= 0) { ReturnEffect(f); floating.RemoveAt(i); continue; }
                 if (f.text) f.root.anchoredPosition += Vector2.up * (30 * presentationDelta);
-                var graphic = f.root.GetComponent<Graphic>(); Color color = graphic.color; color.a = Mathf.Min(color.a, f.life / f.total); graphic.color = color;
+                var graphic = f.root.GetComponent<Graphic>(); Color color = graphic.color;
+                if(f.pulse){float t=1-f.life/f.total;f.root.localScale=Vector3.one*Mathf.Lerp(.35f,1,t);color.a=f.alpha*(1-t)*(1-t);}
+                else color.a = Mathf.Min(color.a, f.life / f.total);
+                graphic.color = color;
             }
         }
         void PresentBossCue(Enemy enemy,string label,bool rage)
@@ -432,12 +437,14 @@ namespace ScrapGuard
         {
             if (resultShown) return;
             resultShown = true;
+            FinishCombatResearch();
             if (finishCommand == null) finishCommand = new GameCommand("battle_finish", combat.RunId)
             { stage = combat.Stage, won = combat.Won, kills = combat.Kills, seconds = combat.Elapsed, replay = recorder.Steps };
             int beforeGems=State.gems;
             Action<CommandResult> complete = result =>
             {
-                if (result.Success) { if(State.gems!=beforeGems)Track("economy","gems",State.gems-beforeGems,State.gems);Track("guide_progress","step",StarterGuide.Next(State));Track("battle_end",(string.IsNullOrEmpty(combat.Mode)?"campaign":combat.Mode)+(combat.Won?"_win":"_loss"),combat.Stage,combat.Elapsed); RecordCombatQuality(); Track("performance","battle",slowFrames,frameSamples==0?0:(float)(frameSamples/frameSeconds)); selectedStage = State.unlockedStage; ShowResult(); return; }
+                if (result.Success) { if(State.gems!=beforeGems)Track("economy","gems",State.gems-beforeGems,State.gems);Track("guide_progress","step",StarterGuide.Next(State));Track("battle_end",(string.IsNullOrEmpty(combat.Mode)?"campaign":combat.Mode)+(combat.Won?"_win":"_loss"),combat.Stage,combat.Elapsed); selectedStage = State.unlockedStage; ShowResult(); return; }
+                Track("battle_save","failed",combat.Stage,combat.Elapsed);
                 var card = Dialog("보상을 저장하지 못했어요", result.Message, 420);
                 Ui.Button(card, "같은 기록으로 다시 저장", 24, 210, 444, 59, () => { resultShown = false; FinishBattle(); });
                 Ui.Button(card, "정비소로 이동 · 계정에서 동기화", 24, 293, 444, 59, () => { combat = null; Show("home"); AccountPanel(); }, Ui.Raised, true, 16);
@@ -490,6 +497,7 @@ namespace ScrapGuard
             Ui.Button(card, "정비소로 돌아가기", 24, 732, 444, 51, () => { combat = null; Show("home"); }, Ui.Panel, true, 16);
             Ui.Button(card,ratedRun==combat.RunId?"플레이 의견 저장 완료":"플레이 의견 남기기 · 선택",24,793,444,32,CombatOpinion,Ui.Panel,ratedRun!=combat.RunId,15);
             card.GetChild(2).gameObject.SetActive(false);
+            MaybeRequestReview(won,stage);
         }
     }
 }

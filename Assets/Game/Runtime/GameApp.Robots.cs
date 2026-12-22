@@ -11,8 +11,9 @@ namespace ScrapGuard
         void FinishRobotMenu(string action,int design){Track("robot_choice",action,design,Time.unscaledTime-robotMenuOpenedAt);robotMenuOpen=false;}
         int robotTargetDesign=RobotAssembly.DefaultDesign;
         bool robotWorkshopObserved,robotPartsObserved,robotCraftObserved,robotBoardObserved,robotSpecializedObserved,robotPromptUsed;
-        float robotPromptRemaining,nextRobotProbe;int robotPromptDesign,readyRobotDesign;
-        bool RobotPromptActive {get{return robotPromptRemaining>0&&combat!=null&&!combat.Ended&&combat.MachineTime<=0&&!combat.Choosing&&!battlePaused&&!networkBusy;}}
+        bool robotPromptPending;
+        float nextRobotProbe;int robotPromptDesign,readyRobotDesign;
+        bool RobotPromptActive {get{return robotPromptPending&&!robotCraftObserved&&combat!=null&&!combat.Ended&&combat.MachineTime<=0&&!combat.Choosing&&!battlePaused&&!networkBusy;}}
         int ReadyRobotDesign()
         {
             if(combat==null||!combat.RobotEnabled)return 0;
@@ -34,8 +35,7 @@ namespace ScrapGuard
             if(!robotBoardObserved&&combat.MachinesBuilt>0){robotBoardObserved=true;Track("robot_milestone","first_board",combat.Stage+1,combat.Elapsed);}
             if(!robotSpecializedObserved&&combat.MachineTime>0&&combat.RobotRank(combat.MachineDesign)>0){robotSpecializedObserved=true;Track("robot_milestone","first_specialized_board",combat.Stage+1,combat.Elapsed);}
             if(!robotPromptUsed&&!combat.Ended&&combat.IntroBattle&&!robotCraftObserved&&ready!=0&&!battlePaused&&!combat.Choosing&&combat.MachineTime<=0&&!networkBusy&&!playerInDanger&&combat.WaveWarning<=0&&!combat.BossArenaActive)
-            {robotPromptUsed=true;robotPromptDesign=ready;robotPromptRemaining=8;Track("robot_discovery","prompt_shown",combat.Stage+1,combat.Elapsed);}
-            if(RobotPromptActive&&!playerInDanger&&combat.WaveWarning<=0)robotPromptRemaining=Mathf.Max(0,robotPromptRemaining-Time.unscaledDeltaTime);
+            {robotPromptUsed=true;robotPromptDesign=ready;robotPromptPending=true;Track("robot_discovery","prompt_shown",combat.Stage+1,combat.Elapsed);}
         }
         string RobotSituation(int frame)
         {
@@ -65,7 +65,7 @@ namespace ScrapGuard
         void RobotAssembler(int design)
         {
             if(combat==null||combat.Ended||!combat.RobotEnabled||combat.Choosing||combat.MachineTime>0)return;
-            if(!robotMenuOpen){if(!robotWorkshopObserved){robotWorkshopObserved=true;Track("robot_discovery",RobotPromptActive?"prompt_opened":"unprompted_opened",combat.Stage+1,combat.Elapsed);}robotPromptRemaining=0;robotMenuOpen=true;robotSupportOptions=false;robotMenuOpenedAt=Time.unscaledTime;Track("robot_choice","open",combat.MachinesBuilt,combat.Elapsed);}
+            if(!robotMenuOpen){if(!robotWorkshopObserved){robotWorkshopObserved=true;Track("robot_discovery",RobotPromptActive?"prompt_opened":"unprompted_opened",combat.Stage+1,combat.Elapsed);}robotPromptPending=false;robotMenuOpen=true;robotSupportOptions=false;robotMenuOpenedAt=Time.unscaledTime;Track("robot_choice","open",combat.MachinesBuilt,combat.Elapsed);}
             battlePaused=true;dragging=false;robotTargetDesign=design;
             int main=RobotAssembly.Frame(design),sub=RobotAssembly.Support(design),rank=combat.RobotRank(design);var parts=combat.RobotParts;var cost=combat.RobotRecipe(design);
             bool craft=combat.CanPlanRobot(design,true),available=combat.RobotAvailable(design),board=combat.CanActivateMachine;
@@ -74,7 +74,7 @@ namespace ScrapGuard
             var preview=RobotRigView.Draw(card,24,116,176,design,Mathf.Max(1,rank),BattleRobotStyle(main));
             preview.gameObject.AddComponent<HangarRobotMotion>();
             Ui.Label(card,RobotAssembly.Name(design),212,130,256,55,23,RobotRigView.Accent(main));
-            Ui.Label(card,design==RobotSeason.Seeker?"단일 적 추적 포격\n느린 이동":RobotAssembly.Role(main)+"\n"+RobotAssembly.Tradeoff(main),212,194,256,67,17,Ui.Ink);
+            Ui.Label(card,design==WinterDelivery.Robot?"냉기 충격파 · 일반 적 둔화\n낮은 공격력 · 보호막":design==RobotSeason.Seeker?"단일 적 추적 포격\n느린 이동":RobotAssembly.Role(main)+"\n"+RobotAssembly.Tradeoff(main),212,194,256,67,17,Ui.Ink);
             Ui.Label(card,rank==0?"첫 조립":rank==1?"특화형 보유":"완성형 보유",212,271,256,28,16,Ui.Gold);
             DrawRecipeCards(card,cost,parts,318);
             Ui.Label(card,rank>=2?"완성형 · 재탑승에는 고철만 사용":craft?"부품 준비 완료":"밝은 부품을 회수해 빈칸을 채우세요",24,416,444,29,17,craft?Ui.Mint:Ui.Muted,TextAnchor.MiddleCenter);
@@ -91,6 +91,7 @@ namespace ScrapGuard
             {
                 for(int i=0;i<3;i++){int pick=i;Ui.Button(card,RobotAssembly.Frames[i],24+i*150,647,144,40,()=>RobotAssembler(pick==main?design:pick*4+1),main==i?Ui.Mint:Ui.Raised,true,15);}
                 for(int i=0;i<3;i++){int pick=i;Ui.Button(card,new[]{"관통탄","이동·범위","보호막"}[i],24+i*150,698,144,40,()=>RobotAssembler(main*3+pick+1),sub==i?Ui.Blue:Ui.Raised,true,16);}
+                if(main==2&&combat.SnowflowerUnlocked)Ui.Button(card,"눈꽃 수호기",24,748,444,30,()=>RobotAssembler(WinterDelivery.Robot),Ui.Raised,true,15);
                 if(main==0&&combat.SeekerUnlocked)Ui.Button(card,"유도 포신",24,748,444,30,()=>RobotAssembler(RobotSeason.Seeker),Ui.Raised,true,15);
             }
             string status=board?"탑승 시 고철 "+combat.MachineCost+"개 사용":combat.MachineRecovery>0?"탑승 대기 "+Mathf.CeilToInt(combat.MachineRecovery)+"초 · 설계 선택은 지금 가능":"탑승에 고철 "+combat.MachineCost+"개 필요 · 보유 "+combat.Salvage+"개";
@@ -121,7 +122,7 @@ namespace ScrapGuard
                 var row=Ui.Box(list,0,y,444,214,Ui.Background).transform;RobotRigView.Draw(row,8,14,136,id,record==null?1:record.rank,RobotStyles.Active(State,RobotAssembly.Frame(id)));
                 Ui.Label(row,RobotAssembly.Name(id)+(built?" ✓":""),153,12,277,36,20,built?Ui.Mint:Ui.Muted);
                 Ui.Label(row,RobotAssembly.Detail(id),153,54,277,74,14,Ui.Ink);
-                Ui.Label(row,built?(record.rank>=2?"완성형":record.rank==1?"특화형":"기본형")+" · 탑승 "+record.builds+"회 · 처치 "+record.kills+"\n누적 피해 "+Mathf.RoundToInt(record.damage).ToString("N0"):(id==RobotSeason.Seeker&&!RobotSeason.HasBlueprint(State)?"폭풍 구조대 공방에서 설계 제작":"아직 만들지 않은 조합 · 다음 출격에서 도전"),14,159,280,43,14,Ui.Muted);
+                Ui.Label(row,built?(record.rank>=2?"완성형":record.rank==1?"특화형":"기본형")+" · 탑승 "+record.builds+"회 · 처치 "+record.kills+"\n누적 피해 "+Mathf.RoundToInt(record.damage).ToString("N0"):(id==WinterDelivery.Robot&&!WinterDelivery.Owned(State)?"우편함에서 크리스마스 선물 수령":id==RobotSeason.Seeker&&!RobotSeason.HasBlueprint(State)?"폭풍 구조대 공방에서 설계 제작":"아직 만들지 않은 조합 · 다음 출격에서 도전"),14,159,280,43,14,Ui.Muted);
                 bool owned=State.robotRecords.Exists(r=>r.design==id&&r.builds>0);
                 Ui.Button(row,State.showcaseRobot==id?"전시 중":"전시",318,159,112,43,()=>Change(new GameCommand("robot_showcase"){stage=id},()=>RobotHangar(currentRun)),Ui.Gold,owned,16);
             }

@@ -33,7 +33,7 @@ namespace ScrapGuard
         }
         void SetupAssaultPresentation()
         {
-            robotWorkshopObserved=robotPartsObserved=robotCraftObserved=robotBoardObserved=robotSpecializedObserved=robotPromptUsed=false;robotPromptRemaining=nextRobotProbe=0;readyRobotDesign=0;
+            robotWorkshopObserved=robotPartsObserved=robotCraftObserved=robotBoardObserved=robotSpecializedObserved=robotPromptUsed=robotPromptPending=false;nextRobotProbe=0;readyRobotDesign=0;
             trackedMachines=trackedWaves=trackedEvolution=trackedSkillEvolutions=0;
             robotTargetDesign=BattleRobotGoal();robotMenuOpen=false;
             bossFence=Ui.Rect(arena,"Boss arena fence",0,0,470,600);
@@ -145,7 +145,7 @@ namespace ScrapGuard
                 string direction=BattleBearing(combat.TaskPosition);
                 objectiveBearing.text=direction+" 현장 임무 · "+Mathf.RoundToInt(delta.Length)+"m";
             }
-            if(combat.MachinesBuilt>trackedMachines){FeedbackSound(CombatSoundBank.Get(11));
+            if(combat.MachinesBuilt>trackedMachines){CombatSound(CombatSoundBank.Get(combat.MachineDesign==WinterDelivery.Robot?13:11),.58f,85,false);CombatImpulse(2.4f);
                 var burst=CombatRing.Create(identityLayer,320,Ui.Mint,.018f);burst.anchoredPosition=new Vector2(combat.Position.x,-combat.Position.y);burst.gameObject.AddComponent<CombatBurst>().WithClock(combat).Configure(.65f,.3f,1.2f);
                 Track("combat_hook","machine",combat.MachinesBuilt,combat.Elapsed);PulseHaptics(35);trackedMachines=combat.MachinesBuilt;}
             if(combat.WaveNumber>trackedWaves){Track("combat_pacing","wave",combat.WaveNumber,combat.Elapsed);trackedWaves=combat.WaveNumber;}

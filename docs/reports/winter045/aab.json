@@ -1,0 +1,16 @@
+{
+  "version": "0.45.0",
+  "versionCode": 49,
+  "sha256": "1a607069530dca732cf966eec7cc2c0097d25ecdd0074d1a94543b6d914b3b42",
+  "bytes": 121579892,
+  "signedUploadCertificate": "69:A6:C3:D0:1E:32:73:9E:42:B0:AC:13:70:B0:D9:D3:B8:8F:75:03:76:5E:E9:03:18:2D:B2:4D:0E:FF:07:F5",
+  "jarSignatureVerified": true,
+  "bundletool": "1.18.3",
+  "bundleValidation": "PASS",
+  "minSdk": 26,
+  "targetSdk": 36,
+  "debuggable": false,
+  "abi": "arm64-v8a",
+  "elf16kbLibraries": 6,
+  "deviceExecution": "not tested; no connected Android device"
+}

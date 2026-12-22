@@ -59,6 +59,9 @@ namespace ScrapGuard
             for(int part=0;part<3;part++)combat.Pickups.Add(new Pickup{id=9300+part,position=combat.Position,part=part,partCount=4});
             for(int step=0;step<10;step++)combat.Tick(ReplayRecorder.Step,new V2());RenderBattle();
             if(!RobotPromptActive||battlePaused||combat.MachinesBuilt!=0||combat.RobotPartsSpent!=0)smokeErrors.Add("Ready prompt must not force boarding or spend parts");
+            float promptAt=combat.Elapsed;
+            for(int step=0;step<330;step++){if(combat.Choosing)combat.Choose(combat.Choices[0]);combat.Tick(ReplayRecorder.Step,new V2());ObserveRobotExperience();}
+            if(combat.Elapsed-promptAt<8||!RobotPromptActive)smokeErrors.Add("Ready prompt disappeared before the player opened it");
             yield return Capture("robot-ready-prompt");
             playerInDanger=true;RenderUnifiedNotice();if(combatNotice.text!="위험 구역 밖으로 이동!")smokeErrors.Add("Prompt covered a danger warning");playerInDanger=false;
             TriggerMachine();if(!battlePaused||RobotPromptActive||combat.RobotPartsSpent!=0)smokeErrors.Add("Prompt tap must open a ready design without spending");

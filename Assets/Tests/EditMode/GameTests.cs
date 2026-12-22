@@ -122,6 +122,29 @@ namespace ScrapGuard.Tests
             Directory.Delete(folder,true);
         }
         [Test]
+        public void ResearchLinksOnlyLocalRunKeysAndRespectsConsent()
+        {
+            string folder=Path.Combine(Path.GetTempPath(),"scrap-research-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(folder);
+            try
+            {
+                string path=Path.Combine(folder,"journal.json"),run=Guid.NewGuid().ToString("N");
+                var journal=new PlaytestJournal(path);
+                journal.Add("battle_start","campaign",run:run,intro:true);
+                Assert.That(journal.Data.events.Count,Is.Zero);
+                journal.Consent(true);
+                journal.Add("battle_start","campaign",run:run,intro:true);
+                journal.Add("battle_terminal","abandoned",value:42,run:run,intro:true);
+                journal.Add("battle_start","campaign",run:"account identifier");
+                var restored=new PlaytestJournal(path);
+                Assert.That(restored.Data.events.Count,Is.EqualTo(2));
+                Assert.That(restored.Data.events[0].run,Is.EqualTo(run));
+                Assert.That(restored.Data.events[1].run,Is.EqualTo(run));
+                Assert.That(restored.Data.events[0].intro,Is.True);
+                Assert.That(restored.Data.events[0].session,Is.EqualTo(restored.Data.events[1].session));
+            }
+            finally{Directory.Delete(folder,true);}
+        }
+        [Test]
         public void FieldAndSupportPresentationDataRoundTrip()
         {
             var report=new BattleReport{task=1,taskChoice=2,taskCompleted=true,mods=63};

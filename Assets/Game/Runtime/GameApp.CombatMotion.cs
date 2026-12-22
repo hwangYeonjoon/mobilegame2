@@ -52,7 +52,7 @@ namespace ScrapGuard
             muzzle.rectTransform.anchoredPosition = new Vector2(point.x,-point.y);
             muzzle.rectTransform.localScale = Vector3.one*(.5f+recoil*.7f);
             muzzle.rectTransform.localEulerAngles = new Vector3(0,0,-combat.Facing*Mathf.Rad2Deg);
-            arena.anchoredPosition = BattleCameraOffset()+(visualBudget.Compact?Vector2.zero:combat.UltimateFlash>.3f
+            arena.anchoredPosition = BattleCameraOffset()+ImpactOffset()+(visualBudget.Compact||PlayerPrefs.GetInt("scrapguard.impact.motion",1)==0?Vector2.zero:combat.UltimateFlash>.3f
                 ? new Vector2(Mathf.Sin(combat.Elapsed*95)*2,Mathf.Cos(combat.Elapsed*80)*2) : combat.HurtFlash>0?new Vector2(Mathf.Sin(combat.Elapsed*85),0):Vector2.zero);
             if (combat.UltimateUses != renderedUltimate)
             {
@@ -75,7 +75,7 @@ namespace ScrapGuard
             if (State.sound && audioSource != null)
             {
                 if(ultimateClip==null)ultimateClip=CombatSoundBank.Get(9);
-                audioSource.PlayOneShot(ultimateClip,.65f);
+                CombatSound(ultimateClip,.6f,90,false);
             }
             var origin = new Vector2(combat.UltimateOrigin.x,-combat.UltimateOrigin.y);
             if(Outfits.Active(State,combat.Hero)>0)OutfitVisuals.Special(effectLayer,origin,240,Outfits.Active(State,combat.Hero));
